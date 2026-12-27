@@ -1,0 +1,117 @@
+openapi: 3.0.1
+info:
+  title: White Spots API
+  description: |
+    The API for the white spots resource
+
+  termsOfService: https://api.bol.com/retailer/public/Retailer-API/legal/terms-of-service.html
+  contact:
+    name: developers.bol.com
+    url: https://developers.bol.com
+  version: 1.0.1
+  x-logo:
+    url: https://api.bol.com/retailer/public/Retailer-API/_images/bolcom_logo.png
+    altText: bol.com logo
+security:
+  - OAuth2: [ ]
+tags:
+  - name: White Spots
+    description: White Spots resource
+paths:
+
+  /retailer/white-spots/export:
+    get:
+      tags:
+        - White Spots
+      summary: Get white spots export
+      description: Retrieves white spots export as a streaming csv fileZ
+      operationId: get-white-spots-export
+      x-badges:
+        - name: 'BETA'
+          position: after
+          color: "#0000A4"
+      x-bol-scopes:
+        - retailer
+        - white-spots.read
+      responses:
+        '200':
+          description: 'Ok: Successfully processed the request.'
+          content:
+            application/vnd.retailer.v1+octet-stream:
+              schema:
+                type: string
+                format: binary
+        '400':
+          $ref: '../common/responses.yaml#/components/responses/400_BAD_REQUEST'
+        '403':
+          $ref: '../common/responses.yaml#/components/responses/403_FORBIDDEN'
+        '500':
+          $ref: '../common/responses.yaml#/components/responses/500_INTERNAL_SERVER_ERROR'
+        '503':
+          $ref: '../common/responses.yaml#/components/responses/503_SERVICE_UNAVAILABLE'
+        '504':
+          $ref: '../common/responses.yaml#/components/responses/504_GATEWAY_TIMEOUT'
+
+components:
+  schemas:
+    Problem:
+      required:
+        - detail
+        - status
+        - title
+        - type
+        - violations
+      type: object
+      properties:
+        type:
+          type: string
+          description: 'Type URI for this problem. Fixed value: https://api.bol.com/problems.'
+          format: uri
+          example: https://api.bol.com/problems
+        title:
+          type: string
+          description: Title describing the nature of the problem.
+          example: Error validating request. Consult the bol.com API documentation for more information.
+        status:
+          type: integer
+          description: HTTP status returned from the endpoint causing the problem.
+          format: int32
+        detail:
+          type: string
+          description: Detailed error message describing in additional detail what caused the service to return this problem.
+          example: Bad request
+        host:
+          type: string
+          description: Host identifier describing the server instance that reported the problem.
+          example: Instance-001
+        instance:
+          type: string
+          description: Full URI path of the resource that reported the problem.
+          format: uri
+          example: https://api.bol.com//retailer/resource
+        violations:
+          type: array
+          items:
+            $ref: '#/components/schemas/Violation'
+      description: Describes a problem that occurred interacting with the API.
+    Violation:
+      required:
+        - name
+        - reason
+      type: object
+      properties:
+        name:
+          type: string
+          description: Describes the origin of the error, for instance a field or query parameter validation error.
+          example: exampleValue
+        reason:
+          type: string
+          description: Detailed description of the validation error that caused the problem.
+          example: 'Request contains invalid value(s): ''INVALID'', allowed values: ALLOWED_VALUE1, ALLOWED_VALUE2.'
+      description: Describes a violation that occurred interacting with the API.
+  securitySchemes:
+    OAuth2:
+      type: http
+      description: JWT-based access to api.bol.com
+      in: header
+      scheme: bearer

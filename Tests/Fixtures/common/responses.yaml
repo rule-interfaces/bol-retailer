@@ -1,0 +1,289 @@
+openapi: 3.0.1
+info:
+  title: "Common responses used by multiple APIs"
+  version: 1.0.0
+paths: {}
+components:
+  responses:
+    "202_ACCEPTED":
+      description: "Accepted: The request has been received and is scheduled for processing. A status update for the process is provided in the response."
+      content:
+        application/vnd.*.v*+json:
+          schema:
+            $ref: './models.yaml#/components/schemas/ProcessStatusv2'
+    "204_NO_CONTENT":
+      description: "The request was successful, and there is no additional content to send in the response payload."
+    "400_BAD_REQUEST":
+      description: "Bad request: Indicates that the request format was incorrect or the data provided was invalid. Detailed error messages are provided for troubleshooting."
+      content:
+        application/vnd.*.v*+json:
+          schema:
+            $ref: './problem.yaml#/components/schemas/Problem'
+    "403_FORBIDDEN":
+      description: "Forbidden: The server understands the request, but it refuses to authorize it. This may occur if the client does not have the necessary permissions to access the resource. This might be a case of not having the required scope or identity type."
+      content:
+        application/vnd.*.v*+json:
+          schema:
+            $ref: './problem.yaml#/components/schemas/Problem'
+    "404_NOT_FOUND":
+      description: "Not found: The requested resource could not be located. This may occur if the specified resource does not exist or the URL is incorrect."
+      content:
+        application/vnd.*.v*+json:
+          schema:
+            $ref: './problem.yaml#/components/schemas/Problem'
+    "406_NOT_ACCEPTABLE":
+      description: "The server doesn’t find any content that satisfies the criteria given by the user according to the Accept headers requested."
+      content:
+        application/vnd.*.v*+json:
+          schema:
+            $ref: './problem.yaml#/components/schemas/Problem'
+    "409_CONFLICT":
+      description: "Conflict: Indicates a conflict with the current state of the resource, such as attempting to create a process status that already exists. The response includes details to help resolve the conflict and successfully process the request."
+      content:
+        application/vnd.*.v*+json:
+          schema:
+            $ref: './problem.yaml#/components/schemas/Problem'
+    "415_UNSUPPORTED_MEDIA_TYPE":
+      description: "The requested entity has a media type which the server or resource does not support."
+      content:
+        application/vnd.*.v*+json:
+          schema:
+            $ref: './problem.yaml#/components/schemas/Problem'
+    "500_INTERNAL_SERVER_ERROR":
+      description: "Internal server error: The server encountered an unexpected condition that prevented it from fulfilling the request. This may occur due to server misconfigurations or a bug."
+      content:
+        application/vnd.*.v*+json:
+          schema:
+            $ref: './problem.yaml#/components/schemas/Problem'
+    "503_SERVICE_UNAVAILABLE":
+      description: "Service unavailable: The server is temporarily unable to handle the request due to maintenance or overload. Please try again later."
+      content:
+        application/vnd.*.v*+json:
+          schema:
+            $ref: './problem.yaml#/components/schemas/Problem'
+    "504_GATEWAY_TIMEOUT":
+      description: "Gateway timeout: The server, acting as a gateway or proxy, did not receive a timely response from the upstream server. This can happen when the upstream server is too slow or unavailable."
+      content:
+        application/vnd.*.v*+json:
+          schema:
+            $ref: './problem.yaml#/components/schemas/Problem'
+    "202":
+      description: "Accepted: The request has been received and is scheduled for processing. A status update for the process is provided in the response."
+      content:
+        application/vnd.*.v*+json:
+          schema:
+            $ref: './models.yaml#/components/schemas/ProcessStatusv2'
+    "204":
+      description: "The request was successful, and there is no additional content to send in the response payload."
+    "400":
+      description: "Bad request: Indicates that the request format was incorrect or the data provided was invalid. Detailed error messages are provided for troubleshooting."
+      content:
+        application/vnd.*.v*+json:
+          schema:
+            $ref: './problem.yaml#/components/schemas/Problem'
+    "403":
+      description: "Forbidden: The server understands the request, but it refuses to authorize it. This may occur if the client does not have the necessary permissions to access the resource. This might be a case of not having the required scope or identity type."
+      content:
+        application/vnd.*.v*+json:
+          schema:
+            $ref: './problem.yaml#/components/schemas/Problem'
+    "404":
+      description: "Not found: The requested resource could not be located. This may occur if the specified resource does not exist or the URL is incorrect."
+      content:
+        application/vnd.*.v*+json:
+          schema:
+            $ref: './problem.yaml#/components/schemas/Problem'
+    "409":
+      description: "Conflict: Indicates a conflict with the current state of the resource, such as attempting to create a process status that already exists. The response includes details to help resolve the conflict and successfully process the request."
+      content:
+        application/vnd.*.v*+json:
+          schema:
+            $ref: './problem.yaml#/components/schemas/Problem'
+    "500":
+      description: "Internal server error: The server encountered an unexpected condition that prevented it from fulfilling the request. This may occur due to server misconfigurations or a bug."
+      content:
+        application/vnd.*.v*+json:
+          schema:
+            $ref: './problem.yaml#/components/schemas/Problem'
+    "503":
+      description: "Service unavailable: The server is temporarily unable to handle the request due to maintenance or overload. Please try again later."
+      content:
+        application/vnd.*.v*+json:
+          schema:
+            $ref: './problem.yaml#/components/schemas/Problem'
+    "504":
+      description: "Gateway timeout: The server, acting as a gateway or proxy, did not receive a timely response from the upstream server. This can happen when the upstream server is too slow or unavailable."
+      content:
+        application/vnd.*.v*+json:
+          schema:
+            $ref: './problem.yaml#/components/schemas/Problem'
+
+
+    "400_BAD_REQUEST_JSON_PDF":
+      description: "Bad request: Indicates that the request format was incorrect or the data provided was invalid. Detailed error messages are provided for troubleshooting."
+      content:
+        application/vnd.*.v*+json:
+          schema:
+            $ref: './problem.yaml#/components/schemas/Problem'
+        application/vnd.*.v*+pdf:
+          schema:
+            $ref: './problem.yaml#/components/schemas/Problem'
+    "403_FORBIDDEN_JSON_PDF":
+      description: "Forbidden: The server understands the request, but it refuses to authorize it. This may occur if the client does not have the necessary permissions to access the resource."
+      content:
+        application/vnd.*.v*+json:
+          schema:
+            $ref: './problem.yaml#/components/schemas/Problem'
+        application/vnd.*.v*+pdf:
+          schema:
+            $ref: './problem.yaml#/components/schemas/Problem'
+    "404_NOT_FOUND_JSON_PDF":
+      description: "Not found: The requested resource could not be located. This may occur if the specified resource does not exist or the URL is incorrect."
+      content:
+        application/vnd.*.v*+json:
+          schema:
+            $ref: './problem.yaml#/components/schemas/Problem'
+        application/vnd.*.v*+pdf:
+          schema:
+            $ref: './problem.yaml#/components/schemas/Problem'
+    "409_CONFLICT_JSON_PDF":
+      description: "Conflict: Indicates a conflict with the current state of the resource, such as attempting to create a process status that already exists. The response includes details to help resolve the conflict and successfully process the request."
+      content:
+        application/vnd.*.v*+json:
+          schema:
+            $ref: './problem.yaml#/components/schemas/Problem'
+        application/vnd.*.v*+pdf:
+          schema:
+            $ref: './problem.yaml#/components/schemas/Problem'
+    "500_INTERNAL_SERVER_ERROR_JSON_PDF":
+      description: "Internal server error: The server encountered an unexpected condition that prevented it from fulfilling the request. This may occur due to server misconfigurations or a bug."
+      content:
+        application/vnd.*.v*+json:
+          schema:
+            $ref: './problem.yaml#/components/schemas/Problem'
+        application/vnd.*.v*+pdf:
+          schema:
+            $ref: './problem.yaml#/components/schemas/Problem'
+    "503_SERVICE_UNAVAILABLE_JSON_PDF":
+      description: "Service unavailable: The server is temporarily unable to handle the request due to maintenance or overload. Please try again later."
+      content:
+        application/vnd.*.v*+json:
+          schema:
+            $ref: './problem.yaml#/components/schemas/Problem'
+        application/vnd.*.v*+pdf:
+          schema:
+            $ref: './problem.yaml#/components/schemas/Problem'
+    "504_GATEWAY_TIMEOUT_JSON_PDF":
+      description: "Gateway timeout: The server, acting as a gateway or proxy, did not receive a timely response from the upstream server. This can happen when the upstream server is too slow or unavailable."
+      content:
+        application/vnd.*.v*+json:
+          schema:
+            $ref: './problem.yaml#/components/schemas/Problem'
+        application/vnd.*.v*+pdf:
+          schema:
+            $ref: './problem.yaml#/components/schemas/Problem'
+    "400_BAD_REQUEST_JSON_XML":
+      description: "Bad request: Indicates that the request format was incorrect or the data provided was invalid. Detailed error messages are provided for troubleshooting."
+      content:
+        application/vnd.*.v*+json:
+          schema:
+            $ref: './problem.yaml#/components/schemas/Problem'
+        application/vnd.*.v*+openxmlformats-officedocument.spreadsheetml.sheet:
+          schema:
+            $ref: './problem.yaml#/components/schemas/Problem'
+    "403_FORBIDDEN_JSON_XML":
+      description: "Forbidden: The server understands the request, but it refuses to authorize it. This may occur if the client does not have the necessary permissions to access the resource."
+      content:
+        application/vnd.*.v*+json:
+          schema:
+            $ref: './problem.yaml#/components/schemas/Problem'
+        application/vnd.*.v*+openxmlformats-officedocument.spreadsheetml.sheet:
+          schema:
+            $ref: './problem.yaml#/components/schemas/Problem'
+    "404_NOT_FOUND_JSON_XML":
+      description: "Not found: The requested resource could not be located. This may occur if the specified resource does not exist or the URL is incorrect."
+      content:
+        application/vnd.*.v*+json:
+          schema:
+            $ref: './problem.yaml#/components/schemas/Problem'
+        application/vnd.*.v*+openxmlformats-officedocument.spreadsheetml.sheet:
+          schema:
+            $ref: './problem.yaml#/components/schemas/Problem'
+    "409_CONFLICT_JSON_XML":
+      description: "Conflict: Indicates a conflict with the current state of the resource, such as attempting to create a process status that already exists. The response includes details to help resolve the conflict and successfully process the request."
+      content:
+        application/vnd.*.v*+json:
+          schema:
+            $ref: './problem.yaml#/components/schemas/Problem'
+        application/vnd.*.v*+openxmlformats-officedocument.spreadsheetml.sheet:
+          schema:
+            $ref: './problem.yaml#/components/schemas/Problem'
+    "500_INTERNAL_SERVER_ERROR_JSON_XML":
+      description: "Internal server error: The server encountered an unexpected condition that prevented it from fulfilling the request. This may occur due to server misconfigurations or a bug."
+      content:
+        application/vnd.*.v*+json:
+          schema:
+            $ref: './problem.yaml#/components/schemas/Problem'
+        application/vnd.*.v*+openxmlformats-officedocument.spreadsheetml.sheet:
+          schema:
+            $ref: './problem.yaml#/components/schemas/Problem'
+    "503_SERVICE_UNAVAILABLE_JSON_XML":
+      description: "Service unavailable: The server is temporarily unable to handle the request due to maintenance or overload. Please try again later."
+      content:
+        application/vnd.*.v*+json:
+          schema:
+            $ref: './problem.yaml#/components/schemas/Problem'
+        application/vnd.*.v*+openxmlformats-officedocument.spreadsheetml.sheet:
+          schema:
+            $ref: './problem.yaml#/components/schemas/Problem'
+    "504_GATEWAY_TIMEOUT_JSON_XML":
+      description: "Gateway timeout: The server, acting as a gateway or proxy, did not receive a timely response from the upstream server. This can happen when the upstream server is too slow or unavailable."
+      content:
+        application/vnd.*.v*+json:
+          schema:
+            $ref: './problem.yaml#/components/schemas/Problem'
+        application/vnd.*.v*+openxmlformats-officedocument.spreadsheetml.sheet:
+          schema:
+            $ref: './problem.yaml#/components/schemas/Problem'
+    "400_BAD_REQUEST_PDF":
+      description: "Bad request: Indicates that the request format was incorrect or the data provided was invalid. Detailed error messages are provided for troubleshooting."
+      content:
+        application/vnd.*.v*+pdf:
+          schema:
+            $ref: './problem.yaml#/components/schemas/Problem'
+    "403_FORBIDDEN_PDF":
+      description: "Forbidden: The server understands the request, but it refuses to authorize it. This may occur if the client does not have the necessary permissions to access the resource."
+      content:
+        application/vnd.*.v*+pdf:
+          schema:
+            $ref: './problem.yaml#/components/schemas/Problem'
+    "404_NOT_FOUND_PDF":
+      description: "Not found: The requested resource could not be located. This may occur if the specified resource does not exist or the URL is incorrect."
+      content:
+        application/vnd.*.v*+pdf:
+          schema:
+            $ref: './problem.yaml#/components/schemas/Problem'
+    "409_CONFLICT_PDF":
+      description: "Conflict: Indicates a conflict with the current state of the resource, such as attempting to create a process status that already exists. The response includes details to help resolve the conflict and successfully process the request."
+      content:
+        application/vnd.*.v*+pdf:
+          schema:
+            $ref: './problem.yaml#/components/schemas/Problem'
+    "500_INTERNAL_SERVER_ERROR_PDF":
+      description: "Internal server error: The server encountered an unexpected condition that prevented it from fulfilling the request. This may occur due to server misconfigurations or a bug."
+      content:
+        application/vnd.*.v*+pdf:
+          schema:
+            $ref: './problem.yaml#/components/schemas/Problem'
+    "503_SERVICE_UNAVAILABLE_PDF":
+      description: "Service unavailable: The server is temporarily unable to handle the request due to maintenance or overload. Please try again later."
+      content:
+        application/vnd.*.v*+pdf:
+          schema:
+            $ref: './problem.yaml#/components/schemas/Problem'
+    "504_GATEWAY_TIMEOUT_PDF":
+      description: "Gateway timeout: The server, acting as a gateway or proxy, did not receive a timely response from the upstream server. This can happen when the upstream server is too slow or unavailable."
+      content:
+        application/vnd.*.v*+pdf:
+          schema:
+            $ref: './problem.yaml#/components/schemas/Problem'

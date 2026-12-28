@@ -21,7 +21,11 @@
 
         @Test
         func `A choice read from text`() {
-            let choice = Bol.Retailer.Alternatives<Bool> { _ in true } write: { _ in .bool(true) }
+            let choice = Bol.Retailer.Alternatives<Bool> { _ in
+                true
+            } write: { _ in
+                .bool(true)
+            }
             let content: [Byte] = "true".utf8.map(Byte.init(bitPattern:))
             Self.record("Bol.Retailer.Alternatives.parse(_:)", expected: 0) {
                 do {

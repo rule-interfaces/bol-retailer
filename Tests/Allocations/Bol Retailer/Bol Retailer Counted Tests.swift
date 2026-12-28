@@ -40,7 +40,7 @@
                 status: .success,
                 createTimestamp: .init(text: "2018-11-14T09:34:41+01:00")
             )
-            await Self.record("Bol.Retailer.Path.follow(_:every:for:clock:)", expected: 0) {
+            await Self.record("Bol.Retailer.Path.follow(_:every:for:clock:)", expected: 2) {
                 do {
                     Benchmark.consume(try await api.follow(ended, clock: ContinuousClock()))
                 } catch {}

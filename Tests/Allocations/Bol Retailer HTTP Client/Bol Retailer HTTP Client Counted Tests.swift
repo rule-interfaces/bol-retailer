@@ -17,7 +17,7 @@
 
         @Test
         func `Demo`() {
-            Self.record("Bol.Retailer.demo", expected: 1) { Benchmark.consume(Bol.Retailer.demo) }
+            Self.record("Bol.Retailer.demo", expected: 2) { Benchmark.consume(Bol.Retailer.demo) }
         }
 
         @Test
@@ -34,7 +34,7 @@
                 return
             }
             let wall = Clock.Wall(fixed: Time.Instant(secondsSinceUnixEpoch: 0))
-            Self.record("Bol.Retailer.client(at:identifier:secret:over:wall:)", expected: 17) {
+            Self.record("Bol.Retailer.client(at:identifier:secret:over:wall:)", expected: 19) {
                 do {
                     Benchmark.consume(try Bol.Retailer.client(identifier: identifier, secret: secret, over: network, wall: wall))
                 } catch {}

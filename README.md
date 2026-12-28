@@ -330,7 +330,7 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - Which message a notification holds is not stated in the descriptions. The fields `retailerId`, `timestamp` and `event` (`resource`, `type`, `resourceId`) follow bol's published examples and were not tried against bol.
 - The `Retry-After` of a refusal is not part of the failure; `Bol.Retailer.RateLimit(headers:)` reads it from the headers of a reply. Waiting and trying again is left to the caller.
 - The token is asked for as OAuth 2.0 says (RFC 6749, section 4.4): `grant_type=client_credentials` in the body of the request. No call was made to bol, so this is not tried against it.
-- The demo environment (the same paths under `/retailer-demo/`) has no address of its own in the client: give the client a transport that rewrites the path.
+- bol's demo environment is `Bol.Retailer.client(at: Bol.Retailer.demo, …)`. It answers only the fixed requests on bol's demo pages and was not called.
 
 ## Notice
 

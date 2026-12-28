@@ -12,6 +12,10 @@
             IETF.RFC.`3986`.URI(unchecked: "https://api.bol.com")
         }
 
+        public static var demo: IETF.RFC.`3986`.URI {
+            IETF.RFC.`3986`.URI(unchecked: "https://api.bol.com/retailer-demo")
+        }
+
         public static func client(
             at origin: IETF.RFC.`3986`.URI = Bol.Retailer.origin,
             identifier: IETF.RFC.`6749`.Client.Identifier,
@@ -24,7 +28,21 @@
                 to: OAuth.Client(identifier, authentication: .basic(OAuth.Hidden(secret))),
                 in: OAuth.Store.Memory()
             )
-            return client.origin(origin).authorized(by: credential)
+            guard origin == Self.demo else { return client.origin(origin).authorized(by: credential) }
+            return Self.demonstrating(client).origin(Self.origin).authorized(by: credential)
+        }
+
+        private static func demonstrating(_ client: HTTP.Client) -> HTTP.Client {
+            client.prepared { request throws(HTTP.Client.Error) in
+                guard let reference = request.target.reference, let path = reference.firstRange(of: "/retailer/") else {
+                    return request
+                }
+                var address = reference
+                address.replaceSubrange(path, with: "/retailer-demo/")
+                var request = request
+                request.target = .resource(IETF.RFC.`3986`.URI(unchecked: address))
+                return request
+            }
         }
 
         static func login() throws(OAuth.Error) -> OAuth.Server.Metadata {

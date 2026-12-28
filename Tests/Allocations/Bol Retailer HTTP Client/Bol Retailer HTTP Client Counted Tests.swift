@@ -16,6 +16,11 @@
         }
 
         @Test
+        func `Demo`() {
+            Self.record("Bol.Retailer.demo", expected: 1) { Benchmark.consume(Bol.Retailer.demo) }
+        }
+
+        @Test
         func `Client with its token`() {
             let network = HTTP.Client { _ throws(HTTP.Client.Error) in
                 IETF.RFC.`9110`.Message.Response(status: .ok, headers: [], content: [])

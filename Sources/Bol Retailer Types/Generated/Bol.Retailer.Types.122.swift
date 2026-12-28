@@ -6,7 +6,7 @@ import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Bol.Retailer {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct DeliveryInformation: Hashable, Sendable, JSON.Coded {
         @Named("expectedDeliveryDate")
         public var expectedDeliveryDate: Coder::Coder.Text<IETF.RFC.`3339`.FullDate>

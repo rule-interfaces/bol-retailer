@@ -626,6 +626,167 @@
             }
           ]
         }
+      },
+      "/retailer/invoices": {
+        "get": {
+          "responses": {
+            "200": {
+              "content": {
+                "application/vnd.retailer.v10+json": {
+                  "schema": {
+                    "type": null,
+                    "format": null
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/retailer/invoices/{invoice-id}": {
+        "get": {
+          "responses": {
+            "200": {
+              "content": {
+                "application/vnd.retailer.v10+json": {
+                  "schema": {
+                    "type": null,
+                    "format": null
+                  }
+                },
+                "application/vnd.retailer.v10+pdf": null
+              }
+            }
+          }
+        }
+      },
+      "/retailer/invoices/{invoice-id}/specification": {
+        "get": {
+          "responses": {
+            "200": {
+              "content": {
+                "application/vnd.retailer.v10+json": {
+                  "schema": {
+                    "type": null,
+                    "format": null
+                  }
+                },
+                "application/vnd.retailer.v10+openxmlformats-officedocument.spreadsheetml.sheet": null
+              }
+            }
+          }
+        }
+      },
+      "/retailer/invoices/{invoice-id}#Accept=application/vnd.retailer.v10+pdf": {
+        "get": {
+          "tags": [
+            "Invoices"
+          ],
+          "summary": "Get an invoice by invoice id",
+          "description": "Gets an invoice by invoice id. The available media types differ per invoice and are listed within the response from the \u2018GET all invoices\u2019 call. Note: the media types listed in the response must be given in our standard API format.",
+          "operationId": "get-invoice-pdf",
+          "parameters": [
+            {
+              "name": "invoice-id",
+              "in": "path",
+              "description": "The id of the invoice",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "",
+              "content": {
+                "application/octet-stream": {
+                  "schema": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/retailer/invoices/{invoice-id}/specification#Accept=application/vnd.retailer.v10+openxmlformats-officedocument.spreadsheetml.sheet": {
+        "get": {
+          "tags": [
+            "Invoices"
+          ],
+          "summary": "Get an invoice specification by invoice id",
+          "description": "Gets an invoice specification for an invoice with a paginated list of its transactions. The available media types differ per invoice specification and are listed within the response from the \u2018GET all invoices\u2019 call. Note, the media types listed in the response must be given in our standard API format.",
+          "operationId": "get-invoice-specification-spreadsheet",
+          "parameters": [
+            {
+              "name": "invoice-id",
+              "in": "path",
+              "description": "The identifier of the invoice.",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "page",
+              "in": "query",
+              "description": "The requested page number with a maximum of 25,000 lines.",
+              "required": false,
+              "schema": {
+                "minimum": 1,
+                "type": "integer",
+                "format": "int32"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "",
+              "content": {
+                "application/octet-stream": {
+                  "schema": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/retailer/offers/export/{report-id}": {
+        "get": {
+          "responses": {
+            "200": {
+              "content": {
+                "application/vnd.retailer.v10+csv": {
+                  "schema": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/retailer/offers/unpublished/{report-id}": {
+        "get": {
+          "responses": {
+            "200": {
+              "content": {
+                "application/vnd.retailer.v10+csv": {
+                  "schema": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              }
+            }
+          }
+        }
       }
     }
   },
@@ -657,6 +818,8 @@
     "POST /retailer/subscriptions/test/{subscription-id}": "test",
     "PUT /retailer/orders/cancellation": "cancel",
     "PUT /retailer/transports/{transport-id}": "update",
+    "GET /retailer/invoices/{invoice-id}#Accept=application/vnd.retailer.v10+pdf": "pdf",
+    "GET /retailer/invoices/{invoice-id}/specification#Accept=application/vnd.retailer.v10+openxmlformats-officedocument.spreadsheetml.sheet": "spreadsheet",
     "PUT /retailer/returns/{return-id}": "handle"
   },
   "types": {

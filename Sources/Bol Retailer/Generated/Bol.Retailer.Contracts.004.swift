@@ -37,7 +37,7 @@ extension BolRetailerContracts.API.Retailer.Offers.Price {
 }
 
 extension BolRetailerContracts.API.Retailer.Offers.Price.Request {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Replace: Hashable, Sendable, JSON.Coded {
         public var pricing: BolRetailerContracts.API.Retailer.Offers.Price.Request.Replace.Pricing?
 

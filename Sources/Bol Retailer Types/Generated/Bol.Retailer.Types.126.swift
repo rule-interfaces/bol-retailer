@@ -6,7 +6,7 @@ public import JSON
 public import JSON_Macros
 
 extension Bol.Retailer {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct ReplenishmentLine: Hashable, Sendable, JSON.Coded {
         @Named("lineState")
         public let lineState: Bol.Retailer.ReplenishmentLine.LineState

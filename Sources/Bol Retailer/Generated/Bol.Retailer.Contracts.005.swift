@@ -55,7 +55,7 @@ extension BolRetailerContracts.API.Retailer.Offers.Stock.Request {
 }
 
 extension BolRetailerContracts.API.Retailer.Offers.Stock.Request {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Replace: Hashable, Sendable, JSON.Coded {
         public var amount: Int32?
         @Named("managedByRetailer")

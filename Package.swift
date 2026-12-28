@@ -93,7 +93,6 @@ let package = Package(
                 .product(name: "Form", package: "form"),
                 .product(name: "Form IETF RFC 3339", package: "form"),
                 .product(name: "Form IETF RFC 4122", package: "form"),
-                .product(name: "Form IETF RFC 4648", package: "form"),
                 .product(name: "Form Macros", package: "form"),
                 .product(name: "GS1 General Specifications Standard", package: "gs1-general-specifications-standard"),
                 .product(name: "GS1 General Specifications Standard Form", package: "gs1-general-specifications-standard"),
@@ -106,13 +105,11 @@ let package = Package(
                 .product(name: "HTTP Router Multipart", package: "http-router"),
                 .product(name: "HTTP Router Reply", package: "http-router"),
                 .product(name: "IETF RFC 3339", package: "ietf-rfc-3339"),
-                .product(name: "IETF RFC 4648", package: "ietf-rfc-4648"),
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
                 .product(name: "IETF RFC 9562", package: "ietf-rfc-9562"),
                 .product(name: "Interface", package: "interface"),
                 .product(name: "JSON", package: "json"),
                 .product(name: "JSON IETF RFC 3339", package: "json"),
-                .product(name: "JSON IETF RFC 4648", package: "json"),
                 .product(name: "JSON IETF RFC 9562", package: "json"),
                 .product(name: "JSON Macros", package: "json"),
                 .product(name: "Bol", package: "bol-publications"),
@@ -135,11 +132,11 @@ let package = Package(
             name: "Bol Retailer Notifications",
             dependencies: [
                 .target(name: "Bol Retailer Types"),
-                .product(name: "Coder", package: "coder", condition: .when(traits: ["Notifications"])),
                 .product(name: "Coder Macros", package: "coder", condition: .when(traits: ["Notifications"])),
                 .product(name: "IETF RFC 4648", package: "ietf-rfc-4648", condition: .when(traits: ["Notifications"])),
                 .product(name: "IETF RFC 5280", package: "ietf-rfc-5280", condition: .when(traits: ["Notifications"])),
                 .product(name: "IETF RFC 8017", package: "ietf-rfc-8017", condition: .when(traits: ["Notifications"])),
+                .product(name: "ISO 8824-1", package: "iso-8824-1", condition: .when(traits: ["Notifications"])),
                 .product(name: "ISO 8825-1", package: "iso-8825-1", condition: .when(traits: ["Notifications"])),
                 .product(name: "JSON", package: "json", condition: .when(traits: ["Notifications"])),
                 .product(name: "JSON Macros", package: "json", condition: .when(traits: ["Notifications"])),
@@ -148,7 +145,7 @@ let package = Package(
         .target(
             name: "Bol Retailer Test Support",
             dependencies: [
-                .target(name: "Bol Retailer"),
+                .target(name: "Bol Retailer")
             ]
         ),
         .executableTarget(
@@ -166,20 +163,13 @@ let package = Package(
                 .target(name: "Bol Retailer Test Support"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "HTTP", package: "http"),
-                .product(name: "HTTP Router", package: "http-router"),
-                .product(name: "HTTP Router Interface", package: "http-router"),
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
                 .product(name: "JSON", package: "json"),
-                .product(name: "GS1 General Specifications Standard", package: "gs1-general-specifications-standard"),
                 .product(name: "IETF RFC 4648", package: "ietf-rfc-4648"),
                 .product(name: "HTTP Client", package: "http-client", condition: .when(traits: ["HTTPClient"])),
                 .product(name: "Clock Concurrency", package: "clock"),
                 .product(name: "IETF RFC 6749", package: "ietf-rfc-6749", condition: .when(traits: ["HTTPClient"])),
                 .product(name: "Time", package: "time", condition: .when(traits: ["HTTPClient"])),
-                .product(name: "IETF RFC 8017", package: "ietf-rfc-8017", condition: .when(traits: ["Notifications"])),
-                .product(name: "ISO 8825-1", package: "iso-8825-1", condition: .when(traits: ["Notifications"])),
-                .product(name: "IETF RFC 5280", package: "ietf-rfc-5280", condition: .when(traits: ["Notifications"])),
-                .product(name: "ISO 8824-1", package: "iso-8824-1", condition: .when(traits: ["Notifications"])),
             ]
         ),
         .testTarget(

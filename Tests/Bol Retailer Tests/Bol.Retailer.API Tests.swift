@@ -86,6 +86,7 @@
             #expect(asked.body == #"{"removalTokens":["a"]}"#)
         }
 
+        @available(*, deprecated)
         @Test
         func `each call asks in the media type of the file it comes from`() async throws {
             let desk = Desk()
@@ -97,6 +98,9 @@
             _ = try? await api.retailer.deliveryPromise.profiles.get()
             _ = try? await api.retailer.whiteSpots.export.get()
             _ = try? await api.retailer.label("1").get()
+            _ = try? await api.retailer.offers.export("1").get()
+            _ = try? await api.retailer.invoice("1").pdf()
+            _ = try? await api.retailer.invoice("1").specification.spreadsheet()
 
             let accept = await desk.calls.map(\.accept)
             #expect(
@@ -107,6 +111,9 @@
                     ["application/vnd.delivery-promise.v1+json"],
                     ["application/vnd.retailer.v1+octet-stream"],
                     ["application/vnd.retailer.v10+pdf"],
+                    ["application/vnd.retailer.v10+csv"],
+                    ["application/vnd.retailer.v10+pdf"],
+                    ["application/vnd.retailer.v10+openxmlformats-officedocument.spreadsheetml.sheet"],
                 ]
             )
         }
@@ -115,14 +122,12 @@
         func `a process is asked about until it succeeds`() async throws {
             let desk = Desk(statuses: ["PENDING", "SUCCESS"])
             let api = try Self.client(desk)
-            let clock = Clock.Test()
+            let clock = Clock.Immediate()
             let started = Bol.Retailer.ProcessStatus.pending(id: "1")
 
-            async let outcome = api.follow(started, every: .seconds(2), for: .seconds(60), clock: clock)
-            await clock.advance(by: .seconds(2))
-            await clock.advance(by: .seconds(2))
+            let outcome = try await api.follow(started, every: .seconds(2), for: .seconds(60), clock: clock)
 
-            guard case .succeeded(let status) = try await outcome else {
+            guard case .succeeded(let status) = outcome else {
                 Issue.record("not succeeded")
                 return
             }
@@ -134,14 +139,12 @@
         func `a process that does not end in time is left pending`() async throws {
             let desk = Desk(statuses: ["PENDING", "PENDING"])
             let api = try Self.client(desk)
-            let clock = Clock.Test()
+            let clock = Clock.Immediate()
             let started = Bol.Retailer.ProcessStatus.pending(id: "1")
 
-            async let outcome = api.follow(started, every: .seconds(2), for: .seconds(4), clock: clock)
-            await clock.advance(by: .seconds(2))
-            await clock.advance(by: .seconds(2))
+            let outcome = try await api.follow(started, every: .seconds(2), for: .seconds(4), clock: clock)
 
-            guard case .pending = try await outcome else {
+            guard case .pending = outcome else {
                 Issue.record("not pending")
                 return
             }

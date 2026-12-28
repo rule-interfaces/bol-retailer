@@ -33,8 +33,12 @@
             Self.record("BolRetailerContracts.API.Retailer.Insights.SearchTerms.Get.route", expected: 2) { Benchmark.consume(BolRetailerContracts.API.Retailer.Insights.SearchTerms.Get.route) }
             Self.record("BolRetailerContracts.API.Retailer.Inventory.Get.route", expected: 2) { Benchmark.consume(BolRetailerContracts.API.Retailer.Inventory.Get.route) }
             Self.record("BolRetailerContracts.API.Retailer.Invoices.Specification.Get.route", expected: 3) { Benchmark.consume(BolRetailerContracts.API.Retailer.Invoices.Specification.Get.route) }
+            Self.record("BolRetailerContracts.API.Retailer.Invoices.Specification.Spreadsheet.route", expected: 3) {
+                Benchmark.consume(BolRetailerContracts.API.Retailer.Invoices.Specification.Spreadsheet.route)
+            }
             Self.record("BolRetailerContracts.API.Retailer.Invoices.GetQuery.route", expected: 2) { Benchmark.consume(BolRetailerContracts.API.Retailer.Invoices.GetQuery.route) }
             Self.record("BolRetailerContracts.API.Retailer.Invoices.GetInvoiceId.route", expected: 2) { Benchmark.consume(BolRetailerContracts.API.Retailer.Invoices.GetInvoiceId.route) }
+            Self.record("BolRetailerContracts.API.Retailer.Invoices.Pdf.route", expected: 2) { Benchmark.consume(BolRetailerContracts.API.Retailer.Invoices.Pdf.route) }
             Self.record("BolRetailerContracts.API.Retailer.Orders.Cancellation.Cancel.route", expected: 3) { Benchmark.consume(BolRetailerContracts.API.Retailer.Orders.Cancellation.Cancel.route) }
             Self.record("BolRetailerContracts.API.Retailer.Orders.GetQuery.route", expected: 2) { Benchmark.consume(BolRetailerContracts.API.Retailer.Orders.GetQuery.route) }
             Self.record("BolRetailerContracts.API.Retailer.Orders.GetOrderId.route", expected: 2) { Benchmark.consume(BolRetailerContracts.API.Retailer.Orders.GetOrderId.route) }
@@ -74,14 +78,14 @@
                 Benchmark.consume(BolRetailerContracts.API.Retailer.Replenishments.GetReplenishmentId.route)
             }
             Self.record("BolRetailerContracts.API.Retailer.Replenishments.Replace.route", expected: 3) { Benchmark.consume(BolRetailerContracts.API.Retailer.Replenishments.Replace.route) }
-            Self.record("BolRetailerContracts.API.Retailer.Retailers.Ratings.Get.route", expected: 3) { Benchmark.consume(BolRetailerContracts.API.Retailer.Retailers.Ratings.Get.route) }
-            Self.record("BolRetailerContracts.API.Retailer.Retailers.PerformanceStatus.Get.route", expected: 3) {
-                Benchmark.consume(BolRetailerContracts.API.Retailer.Retailers.PerformanceStatus.Get.route)
-            }
         }
 
         @Test
         func `Routes 2`() {
+            Self.record("BolRetailerContracts.API.Retailer.Retailers.Ratings.Get.route", expected: 3) { Benchmark.consume(BolRetailerContracts.API.Retailer.Retailers.Ratings.Get.route) }
+            Self.record("BolRetailerContracts.API.Retailer.Retailers.PerformanceStatus.Get.route", expected: 3) {
+                Benchmark.consume(BolRetailerContracts.API.Retailer.Retailers.PerformanceStatus.Get.route)
+            }
             Self.record("BolRetailerContracts.API.Retailer.Retailers.KpiScores.Get.route", expected: 2) { Benchmark.consume(BolRetailerContracts.API.Retailer.Retailers.KpiScores.Get.route) }
             Self.record("BolRetailerContracts.API.Retailer.Retailers.Get.route", expected: 3) { Benchmark.consume(BolRetailerContracts.API.Retailer.Retailers.Get.route) }
             Self.record("BolRetailerContracts.API.Retailer.Returns.GetQuery.route", expected: 2) { Benchmark.consume(BolRetailerContracts.API.Retailer.Returns.GetQuery.route) }

@@ -6,7 +6,7 @@ import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Bol.Retailer {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct ReducedOrder: Hashable, Sendable, JSON.Coded {
         @Named("orderId")
         public var orderId: String

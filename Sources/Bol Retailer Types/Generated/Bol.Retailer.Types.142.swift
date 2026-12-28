@@ -31,6 +31,7 @@ extension Bol.Retailer.TransportEvent.EventCode {
 
 extension Bol.Retailer.TransportEvent {
     public enum EventCode: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case preAnnouncedAtTransporterInTransitDeliveredAtNeighboursDeliveredAtCustomerPickedUpAtPickUpPointAtPickUpPointReturnedToSenderInboundCollect = "PRE_ANNOUNCED, AT_TRANSPORTER, IN_TRANSIT, DELIVERED_AT_NEIGHBOURS, DELIVERED_AT_CUSTOMER, PICKED_UP_AT_PICK_UP_POINT, AT_PICK_UP_POINT, RETURNED_TO_SENDER, INBOUND_COLLECT"
+        case preAnnouncedAtTransporterInTransitDeliveredAtNeighboursDeliveredAtCustomerPickedUpAtPickUpPointAtPickUpPointReturnedToSenderInboundCollect =
+            "PRE_ANNOUNCED, AT_TRANSPORTER, IN_TRANSIT, DELIVERED_AT_NEIGHBOURS, DELIVERED_AT_CUSTOMER, PICKED_UP_AT_PICK_UP_POINT, AT_PICK_UP_POINT, RETURNED_TO_SENDER, INBOUND_COLLECT"
     }
 }

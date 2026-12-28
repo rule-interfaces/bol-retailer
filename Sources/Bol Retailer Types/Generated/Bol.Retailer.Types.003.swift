@@ -3,7 +3,7 @@ public import JSON
 public import JSON_Macros
 
 extension Bol.Retailer {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct BundlePrice: Hashable, Sendable, JSON.Coded {
         public var quantity: Int32?
         @Named("unitPrice")

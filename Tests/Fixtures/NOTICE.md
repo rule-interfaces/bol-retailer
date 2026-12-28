@@ -38,3 +38,11 @@ The folders are as at bol, so that the references between the files, such as `..
 The files state no open licence. They are bol's and stand under bol's terms. In their field `termsOfService`, `retailer-v10.json`, `offers/offers-v11.yaml`, `subscriptions/subscriptions-v11.yaml`, `product-content/product-content-v10.yaml`, `promotions/promotions-v10.yaml`, `delivery-promise/delivery-promise-v1.yaml`, `white-spots/white-spots-v1.yaml` and `process-status/process-status-v10.yaml` name https://api.bol.com/retailer/public/Retailer-API/legal/terms-of-service.html.
 
 They are published here by a decision of the maintainer and not by a permission of bol. The licences of this repository, AGPL 3.0 only and the commercial licence, cover only what this repository adds, not these files. This package is independent of bol and not affiliated with it.
+
+## What was made from them
+
+`read/` holds the YAML files above as JSON, made mechanically, with only the file names in their references (`.yaml` to `.json`) changed. It is what the generator reads: `subscriptions/subscriptions-v11.yaml` and `common/models.yaml` are not valid YAML (a quoted text goes on with too little indentation). The files above are unchanged.
+
+## What the profile changes
+
+`profile.json` names the changes the generator reads them with: the operation that stands twice is taken from one file; `ProcessStatus`, `Link`, `Problem` and `Violation` are read once; an EAN is a GTIN; a signature key is Base64 bytes; invoices are JSON, PDF and spreadsheet files, and the two offer reports CSV files; and the two parameters of one place (`rma-id`, `return-id`) have one name.

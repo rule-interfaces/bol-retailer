@@ -28,6 +28,7 @@ extension Bol.Retailer.OrderItemCancellation.ReasonCode {
 
 extension Bol.Retailer.OrderItemCancellation {
     public enum ReasonCode: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case outOfStockRequestedByCustomerBadConditionHigherShipcostIncorrectPriceNotAvailInTimeNoBolGuaranteeOrderedTwiceRetainItemTechIssueUnfindableItemOther = "OUT_OF_STOCK, REQUESTED_BY_CUSTOMER, BAD_CONDITION, HIGHER_SHIPCOST, INCORRECT_PRICE, NOT_AVAIL_IN_TIME, NO_BOL_GUARANTEE, ORDERED_TWICE, RETAIN_ITEM, TECH_ISSUE, UNFINDABLE_ITEM, OTHER"
+        case outOfStockRequestedByCustomerBadConditionHigherShipcostIncorrectPriceNotAvailInTimeNoBolGuaranteeOrderedTwiceRetainItemTechIssueUnfindableItemOther =
+            "OUT_OF_STOCK, REQUESTED_BY_CUSTOMER, BAD_CONDITION, HIGHER_SHIPCOST, INCORRECT_PRICE, NOT_AVAIL_IN_TIME, NO_BOL_GUARANTEE, ORDERED_TWICE, RETAIN_ITEM, TECH_ISSUE, UNFINDABLE_ITEM, OTHER"
     }
 }

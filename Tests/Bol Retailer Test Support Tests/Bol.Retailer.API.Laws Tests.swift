@@ -7,6 +7,6 @@ import Testing
 extension `Bol.Retailer.API.Laws Tests` {
     @Test
     func `a call is read back from the request that was written for it`() throws {
-        #expect(try Bol.Retailer.API.Laws.reads(.retailer(.orders(.get(.init())))))
+        #expect(try Bol.Retailer.API.Laws.reads(.retailer(.inventory(.get(.init())))))
     }
 }

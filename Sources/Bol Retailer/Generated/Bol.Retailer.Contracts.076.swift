@@ -1,4 +1,5 @@
 public import Bol_Retailer_Types
+public import Byte
 
 extension Bol.Retailer.Path.Retailer.Offers {
     public struct ExportStep: Sendable {
@@ -13,5 +14,5 @@ extension Bol.Retailer.Path.Retailer.Offers {
 
 extension Bol.Retailer.Path.Retailer.Offers.ExportStep {
     @available(*, deprecated, message: "The description marks this call as deprecated.")
-    public func get() async throws(Bol.Retailer.Failure) { try await self.contract.retailer.offers.export.get(reportId: self.reportId) }
+    public func get() async throws(Bol.Retailer.Failure) -> [Byte] { try await self.contract.retailer.offers.export.get(reportId: self.reportId) }
 }

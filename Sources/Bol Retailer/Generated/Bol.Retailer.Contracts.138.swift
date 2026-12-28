@@ -1,5 +1,6 @@
 public import Bol_Retailer_Types
-public import IETF_RFC_4648
+public import Byte
+public import JSON
 
 extension Bol.Retailer.Path.Retailer {
     public struct Invoice: Sendable {
@@ -13,5 +14,7 @@ extension Bol.Retailer.Path.Retailer {
 }
 
 extension Bol.Retailer.Path.Retailer.Invoice {
-    public func get() async throws(Bol.Retailer.Failure) -> IETF.RFC.`4648`.Base64.Bytes { try await self.contract.retailer.invoices.get(invoiceId: self.invoiceId) }
+    public func get() async throws(Bol.Retailer.Failure) -> JSON { try await self.contract.retailer.invoices.get(invoiceId: self.invoiceId) }
+
+    public func pdf() async throws(Bol.Retailer.Failure) -> [Byte] { try await self.contract.retailer.invoices.pdf(invoiceId: self.invoiceId) }
 }

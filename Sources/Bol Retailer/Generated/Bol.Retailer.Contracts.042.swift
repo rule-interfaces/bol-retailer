@@ -106,7 +106,7 @@ extension BolRetailerContracts.API.Retailer.Returns.Request {
 }
 
 extension BolRetailerContracts.API.Retailer.Returns.Request {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Handle: Hashable, Sendable, JSON.Coded {
         @Named("handlingResult")
         public var handlingResult: BolRetailerContracts.API.Retailer.Returns.Request.Handle.HandlingResult?

@@ -2,7 +2,7 @@ public import JSON
 public import JSON_Macros
 
 extension Bol.Retailer {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Total: Hashable, Sendable, JSON.Coded {
         public var minimum: Double
         public var maximum: Double?

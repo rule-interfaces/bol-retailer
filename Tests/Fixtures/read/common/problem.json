@@ -1,0 +1,109 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "description": "Problem schemas",
+    "title": "Bol.com Problems",
+    "version": "1.0.0"
+  },
+  "paths": {},
+  "components": {
+    "schemas": {
+      "Problem": {
+        "required": [
+          "detail",
+          "status",
+          "title",
+          "type",
+          "violations"
+        ],
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/type"
+          },
+          "title": {
+            "$ref": "#/components/schemas/title"
+          },
+          "status": {
+            "$ref": "#/components/schemas/httpStatus"
+          },
+          "detail": {
+            "$ref": "#/components/schemas/detail"
+          },
+          "host": {
+            "$ref": "#/components/schemas/host"
+          },
+          "instance": {
+            "$ref": "#/components/schemas/instance"
+          },
+          "violations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Violation"
+            }
+          }
+        },
+        "description": "Describes a problem encountered during API interaction, outlining the details, status, and type of issue."
+      },
+      "type": {
+        "type": "string",
+        "description": "A URI that identifies the type of problem encountered, offering a fixed reference point for categorizing and understanding the nature of the issue.",
+        "format": "uri",
+        "example": "https://api.bol.com/problems"
+      },
+      "title": {
+        "type": "string",
+        "description": "A succinct title that encapsulates the essence of the problem, aiding in quick identification and understanding of the issue at hand.",
+        "example": "Error validating request. Consult the bol.com API documentation for more information."
+      },
+      "httpStatus": {
+        "type": "integer",
+        "description": "The HTTP status code associated with the problem, providing a standardized indicator of the nature of the issue encountered.",
+        "format": "int32",
+        "example": 400
+      },
+      "detail": {
+        "type": "string",
+        "description": "A comprehensive explanation of the problem, offering additional context and details that can assist in diagnosing and resolving the issue.",
+        "example": "Bad request"
+      },
+      "host": {
+        "type": "string",
+        "description": "Identifies the server instance that reported the problem, useful for tracking and resolving issues in a distributed system environment.",
+        "example": "Instance-001"
+      },
+      "instance": {
+        "type": "string",
+        "description": "The full URI path of the resource that encountered the problem, providing a clear reference point for identifying the source of the issue.",
+        "format": "uri",
+        "example": "https://api.bol.com//retailer/resource"
+      },
+      "Violation": {
+        "required": [
+          "name",
+          "reason"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "$ref": "#/components/schemas/name"
+          },
+          "reason": {
+            "$ref": "#/components/schemas/reason"
+          }
+        },
+        "description": "Outlines a specific violation encountered in the API, detailing the nature and reason for the issue."
+      },
+      "name": {
+        "type": "string",
+        "description": "Describes the origin of the error, such as a field or parameter, aiding in pinpointing the exact cause of the validation error.",
+        "example": "exampleValue"
+      },
+      "reason": {
+        "type": "string",
+        "description": "Offers a detailed explanation of the validation error, enabling a deeper understanding of the issue and how to rectify it.",
+        "example": "Request contains invalid value(s): 'INVALID', allowed values: ALLOWED_VALUE1, ALLOWED_VALUE2."
+      }
+    }
+  }
+}

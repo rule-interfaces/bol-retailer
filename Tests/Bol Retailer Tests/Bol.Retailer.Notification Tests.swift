@@ -1,0 +1,56 @@
+#if Notifications
+    import Bol_Retailer
+    import Bol_Retailer_Notifications
+    import IETF_RFC_4648
+    import JSON
+    import Testing
+
+    @Suite struct `Bol.Retailer.Notification Tests` {}
+
+    extension `Bol.Retailer.Notification Tests` {
+        /// A message made up for this test, signed with a key made for it alone.
+        static let body = Array(
+            #"{"retailerId":1234567,"timestamp":"2026-12-27T12:00:00+01:00","event":{"resource":"PROCESS_STATUS","type":"SUCCESS","resourceId":"1234"}}"#
+                .utf8
+        )
+
+        static let header = #"keyId=0, algorithm="rsa-sha256", signature=ndGVpyw0oCJpgGRCmgyQ5psDVh301aqN3RUpM+kAsqUToNrRwBjB6uW4vhm5jLh/EwEoHmUKubbXE3WALFbqVN6GZtBMQ30lpmIMFmCohN1hTdM1aAiR4Gae+B9yiJblSzhtabawmSw/081QZJiTHupmAYODNKDW6jw4JheKuH9pjJhnCSn7FEA1SoCOAPJ1dVjrcmxMUJR1/flmi3wbd5Ze1r+4gylNg3uiG5qNcNnlQ4vGkG71H5r7UAiCxy6A+c3/ekIDUdT4on3OZA9ILbS/9K1JgYhZjXQdhr3MT/n5TMeblsTaoQao9W6hvbt5r3oSnsJ0lO2Xsn6wu37HCw=="#
+
+        static func keys() throws -> [Bol.Retailer.SignatureKey] {
+            [Bol.Retailer.SignatureKey(id: "0", publicKey: try IETF.RFC.`4648`.Base64.Bytes("MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAuQBxcCNCSIlIquT5NiCHmgW4Mn6qAfNGvrlJThOY9an++Nn/CNZ/KRgvv9HLdcSdy3m6i3hQmc4CCTBGWUOavABoLH0VWMeGtoGoUxhcxxNxEoVIzK5kVtr/jqeZp+TtrrIITDyV/TU9iFIj1NcTszGUmnfeVwamFYX/2tYdqxlRbxuLrevXhKMASLmyD0a5TMM2P2/42uXX04XBzu9jf1WrR41fpFYr8temDQAWaJB+pb685qAy3mOECx841TjtKDY9t1xqJkS/qho7AenSP5fJblB8mBI9Auw+xcv38tBXuoz4+h9Wwrvw0r0JwbTg4giNqmPIXdw+EXVos3tKYQIDAQAB"))]
+        }
+
+        @Test
+        func `a signature of the body verifies with its key`() throws {
+            let signature = try #require(Bol.Retailer.Notification.Signature(Self.header))
+            #expect(signature.keyId == "0")
+            #expect(signature.verifies(Self.body, keys: try Self.keys()))
+        }
+
+        @Test
+        func `a changed body, another id or no key verifies nothing`() throws {
+            let signature = try #require(Bol.Retailer.Notification.Signature(Self.header))
+            var changed = Self.body
+            changed[changed.count - 2] = UInt8(ascii: " ")
+            #expect(!signature.verifies(changed, keys: try Self.keys()))
+            #expect(!signature.verifies(Self.body, keys: []))
+            let other = Bol.Retailer.Notification.Signature(keyId: "1", signature: signature.signature)
+            #expect(!other.verifies(Self.body, keys: try Self.keys()))
+        }
+
+        @Test(arguments: [
+            "", "keyId=0", #"keyId=0, algorithm="rsa-sha1", signature=aGk="#, #"keyId=0, algorithm="rsa-sha256", signature=%%"#,
+        ])
+        func `a header that is not one is refused`(header: Swift.String) {
+            #expect(Bol.Retailer.Notification.Signature(header) == nil)
+        }
+
+        @Test
+        func `the message is read`() throws {
+            let notification = try Bol.Retailer.Notification.coder.parse(Self.body.span)
+            #expect(notification.retailerId == 1_234_567)
+            #expect(notification.event.resource == .processStatus)
+            #expect(notification.event.resourceId == "1234")
+        }
+    }
+#endif

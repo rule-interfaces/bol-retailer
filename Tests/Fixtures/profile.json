@@ -1,0 +1,731 @@
+{
+  "namespace": "Bol.Retailer",
+  "module": "Bol Retailer",
+  "outer": "Bol",
+  "also": [
+    "Tests/Fixtures/retailer-v10.json",
+    "Tests/Fixtures/read/subscriptions/subscriptions-v11.json",
+    "Tests/Fixtures/read/retailers/retailers-v11.json",
+    "Tests/Fixtures/read/product-content/product-content-v10.json",
+    "Tests/Fixtures/read/promotions/promotions-v10.json",
+    "Tests/Fixtures/read/economic-operators/economic-operators-v1.json",
+    "Tests/Fixtures/read/delivery-promise/delivery-promise-v1.json",
+    "Tests/Fixtures/read/white-spots/white-spots-v1.json",
+    "Tests/Fixtures/read/process-status/process-status-v10.json"
+  ],
+  "fileCorrections": {
+    "Tests/Fixtures/retailer-v10.json": {
+      "servers": null,
+      "paths": {
+        "/retailer/offers": {
+          "post": null
+        },
+        "/retailer/offers/{offer-id}": {
+          "get": null,
+          "delete": null
+        },
+        "/retailer/subscriptions": {
+          "get": null,
+          "post": null
+        },
+        "/retailer/subscriptions/signature-keys": {
+          "get": null
+        },
+        "/retailer/subscriptions/test/{subscription-id}": {
+          "post": null
+        },
+        "/retailer/subscriptions/{subscription-id}": {
+          "get": null,
+          "delete": null
+        },
+        "/retailer/returns/{rma-id}": null,
+        "/retailer/returns/{return-id}": {
+          "put": {
+            "tags": [
+              "Returns"
+            ],
+            "summary": "Handle a return by rma id",
+            "description": "Allows the user to handle a return. This can be to either handle an open return, or change the handlingResult of an already handled return. Please refer to the Returns documentation for further details.",
+            "operationId": "handle-return",
+            "parameters": [
+              {
+                "name": "return-id",
+                "in": "path",
+                "description": "The RMA (Return Merchandise Authorization) identifier of the return.",
+                "required": true,
+                "schema": {
+                  "type": "integer",
+                  "format": "int64"
+                }
+              }
+            ],
+            "requestBody": {
+              "content": {
+                "application/vnd.retailer.v10+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ReturnRequest"
+                  }
+                }
+              },
+              "required": true
+            },
+            "responses": {
+              "202": {
+                "description": "Accepted: Successfully scheduled the request for processing.",
+                "content": {
+                  "application/vnd.retailer.v10+json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/ProcessStatus"
+                    }
+                  }
+                }
+              },
+              "400": {
+                "description": "Bad request: The sent request does not meet the API specification. Please check the error message(s) for more information.",
+                "content": {
+                  "application/vnd.retailer.v10+json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/Problem"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "components": {
+        "schemas": {
+          "ProcessStatus": null,
+          "Link": null,
+          "Problem": null,
+          "Violation": null
+        }
+      }
+    },
+    "Tests/Fixtures/read/retailers/retailers-v11.json": {
+      "paths": {
+        "/retailer/retailers/{retailer-id}": {
+          "get": null
+        }
+      }
+    },
+    "Tests/Fixtures/read/product-content/product-content-v10.json": {
+      "components": {
+        "schemas": {
+          "ProcessStatus": null,
+          "Link": null,
+          "Problem": null,
+          "Violation": null
+        }
+      }
+    },
+    "Tests/Fixtures/read/promotions/promotions-v10.json": {
+      "components": {
+        "schemas": {
+          "Problem": null,
+          "Violation": null
+        }
+      }
+    },
+    "Tests/Fixtures/read/white-spots/white-spots-v1.json": {
+      "components": {
+        "schemas": {
+          "Problem": null,
+          "Violation": null
+        }
+      }
+    },
+    "Tests/Fixtures/read/process-status/process-status-v10.json": {
+      "components": {
+        "schemas": {
+          "Problem": null,
+          "Violation": null
+        }
+      }
+    }
+  },
+  "renames": {
+    "Tests/Fixtures/read/white-spots/white-spots-v1.json": {
+      "Problem_problem": "Problem",
+      "Violation_problem": "Violation"
+    },
+    "Tests/Fixtures/read/process-status/process-status-v10.json": {
+      "Problem_problem": "Problem",
+      "Violation_problem": "Violation"
+    },
+    "Tests/Fixtures/read/economic-operators/economic-operators-v1.json": {
+      "name": "operatorName",
+      "name_problem": "name"
+    },
+    "Tests/Fixtures/retailer-v10.json": {
+      "RetailerOffer": "RetailerOfferV10",
+      "CreateOfferRequest": "CreateOfferRequestV10",
+      "Pricing": "PricingV10",
+      "Stock": "StockV10",
+      "Condition": "ConditionV10",
+      "Fulfilment": "FulfilmentV10",
+      "SubscriptionResponse": "SubscriptionResponseV10",
+      "SubscriptionsResponse": "SubscriptionsResponseV10"
+    },
+    "Tests/Fixtures/read/promotions/promotions-v10.json": {
+      "Product": "PromotionProduct"
+    },
+    "Tests/Fixtures/read/retailers/retailers-v11.json": {
+      "RetailerRating": "BetaRetailerRating",
+      "Norm": "BetaNorm",
+      "Score": "BetaScore"
+    }
+  },
+  "formatTypes": {
+    "gtin": {
+      "type": "GS1.GeneralSpecificationsStandard.GTIN",
+      "module": "GS1_General_Specifications_Standard",
+      "json": "GS1_General_Specifications_Standard_JSON",
+      "form": "GS1_General_Specifications_Standard_Form"
+    }
+  },
+  "corrections": {
+    "servers": [
+      {
+        "url": "https://api.bol.com"
+      }
+    ],
+    "paths": {
+      "/retailer/commission/{ean}": {
+        "get": {
+          "parameters": [
+            {
+              "name": "ean",
+              "in": "path",
+              "description": "The EAN number associated with this product.",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "format": "gtin"
+              },
+              "example": "0000007740404"
+            },
+            {
+              "name": "condition",
+              "in": "query",
+              "description": "The condition of the offer.",
+              "required": false,
+              "schema": {
+                "type": "string",
+                "enum": [
+                  "NEW",
+                  "AS_NEW",
+                  "GOOD",
+                  "REASONABLE",
+                  "MODERATE"
+                ]
+              }
+            },
+            {
+              "name": "unit-price",
+              "in": "query",
+              "description": "The price of the product with a period as a decimal separator. The price should always have two decimals precision.",
+              "required": true,
+              "schema": {
+                "maximum": 9999,
+                "minimum": 0,
+                "type": "number"
+              },
+              "example": 59.0
+            }
+          ]
+        }
+      },
+      "/retailer/insights/product-ranks": {
+        "get": {
+          "parameters": [
+            {
+              "name": "ean",
+              "in": "query",
+              "description": "The EAN number associated with this product.",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "format": "gtin"
+              }
+            },
+            {
+              "name": "date",
+              "in": "query",
+              "description": "Filters search results to a specific date. The date must be in the past, no more than three months back, and up to yesterday.",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "type",
+              "in": "query",
+              "description": "Determines the search type, either 'SEARCH' for specific queries or 'BROWSE' for broader category searches. In order to retrieve all results, it can be sent as \"null\".",
+              "required": false,
+              "schema": {
+                "type": "string",
+                "enum": [
+                  "SEARCH",
+                  "BROWSE"
+                ]
+              }
+            },
+            {
+              "name": "page",
+              "in": "query",
+              "description": "The requested page number with a page size of 50 items.",
+              "required": false,
+              "schema": {
+                "maximum": 200,
+                "minimum": 1,
+                "type": "integer",
+                "format": "int32",
+                "default": 1
+              },
+              "example": 1
+            },
+            {
+              "name": "Accept-Language",
+              "in": "header",
+              "description": "The language to search for.",
+              "required": false,
+              "schema": {
+                "type": "string",
+                "enum": [
+                  "nl-NL",
+                  "nl",
+                  "nl-BE",
+                  "fr",
+                  "fr-BE"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "/retailer/products/{ean}/assets": {
+        "get": {
+          "parameters": [
+            {
+              "name": "ean",
+              "in": "path",
+              "description": "The EAN number associated with this product.",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "format": "gtin"
+              },
+              "example": "0000007740404"
+            },
+            {
+              "name": "usage",
+              "in": "query",
+              "description": "Type of the asset being used for.",
+              "required": false,
+              "schema": {
+                "type": "string",
+                "enum": [
+                  "PRIMARY, ADDITIONAL, IMAGE"
+                ]
+              },
+              "example": "ADDITIONAL"
+            }
+          ]
+        }
+      },
+      "/retailer/products/{ean}/offers": {
+        "get": {
+          "parameters": [
+            {
+              "name": "ean",
+              "in": "path",
+              "description": "The EAN number associated with this product.",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "format": "gtin"
+              },
+              "example": "0000007740404"
+            },
+            {
+              "name": "page",
+              "in": "query",
+              "description": "The requested page number with a page size of 50 items.",
+              "required": false,
+              "schema": {
+                "maximum": 200,
+                "minimum": 1,
+                "type": "integer",
+                "format": "int32",
+                "default": 1
+              },
+              "example": 1
+            },
+            {
+              "name": "country-code",
+              "in": "query",
+              "description": "Countries in which this offer is currently on sale in the webshop, in ISO-3166-1 format.",
+              "required": false,
+              "schema": {
+                "type": "string",
+                "enum": [
+                  "NL",
+                  "BE"
+                ]
+              },
+              "example": "NL"
+            },
+            {
+              "name": "best-offer-only",
+              "in": "query",
+              "description": "Indicator to request the best offer within the country for the requested EAN.",
+              "required": false,
+              "schema": {
+                "type": "boolean",
+                "default": false
+              },
+              "example": true
+            },
+            {
+              "name": "condition",
+              "in": "query",
+              "description": "The condition of the offered product (default='NEW').",
+              "required": false,
+              "schema": {
+                "type": "string",
+                "enum": [
+                  "ALL",
+                  "BAD",
+                  "MODERATE",
+                  "REASONABLE",
+                  "GOOD",
+                  "AS_NEW",
+                  "NEW",
+                  "REFURBISHED_A",
+                  "REFURBISHED_B",
+                  "REFURBISHED_C"
+                ]
+              },
+              "example": "NEW"
+            },
+            {
+              "name": "include-refurbished-conditions",
+              "in": "query",
+              "description": "Flag to include new refurbished values 'REFURBISHED_A', 'REFURBISHED_B' and 'REFURBISHED_C' for condition field in the response.",
+              "required": false,
+              "schema": {
+                "type": "boolean",
+                "default": false
+              },
+              "example": false
+            }
+          ]
+        }
+      },
+      "/retailer/products/{ean}/placement": {
+        "get": {
+          "parameters": [
+            {
+              "name": "ean",
+              "in": "path",
+              "description": "The EAN number associated with this product.",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "format": "gtin"
+              },
+              "example": "0000007740404"
+            },
+            {
+              "name": "country-code",
+              "in": "query",
+              "description": "The country of the product placed on the webshop.",
+              "required": false,
+              "schema": {
+                "type": "string",
+                "enum": [
+                  "NL",
+                  "BE"
+                ]
+              },
+              "example": "NL"
+            },
+            {
+              "name": "Accept-Language",
+              "in": "header",
+              "description": "The language in which the product categories and URL will be retrieved.",
+              "required": false,
+              "schema": {
+                "type": "string",
+                "enum": [
+                  "nl",
+                  "nl-BE",
+                  "fr-BE"
+                ]
+              },
+              "example": "nl"
+            }
+          ]
+        }
+      },
+      "/retailer/products/{ean}/price-star-boundaries": {
+        "get": {
+          "parameters": [
+            {
+              "name": "ean",
+              "in": "path",
+              "description": "The EAN number associated with this product.",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "format": "gtin"
+              },
+              "example": "0000007740404"
+            }
+          ]
+        }
+      },
+      "/retailer/products/{ean}/product-ids": {
+        "get": {
+          "parameters": [
+            {
+              "name": "ean",
+              "in": "path",
+              "description": "The EAN number associated with this product.",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "format": "gtin"
+              },
+              "example": "0000007740404"
+            }
+          ]
+        }
+      },
+      "/retailer/products/{ean}/ratings": {
+        "get": {
+          "parameters": [
+            {
+              "name": "ean",
+              "in": "path",
+              "description": "The EAN number associated with this rating.",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "format": "gtin"
+              },
+              "example": "0000007740404"
+            }
+          ]
+        }
+      },
+      "/retailer/replenishments": {
+        "get": {
+          "parameters": [
+            {
+              "name": "reference",
+              "in": "query",
+              "description": "Custom user defined reference to identify the replenishment.",
+              "required": false,
+              "schema": {
+                "type": "string"
+              },
+              "example": "REFERENCE1"
+            },
+            {
+              "name": "ean",
+              "in": "query",
+              "description": "The EAN number associated with this product.",
+              "required": false,
+              "schema": {
+                "type": "string",
+                "format": "gtin"
+              },
+              "example": "0000007740404"
+            },
+            {
+              "name": "start-date",
+              "in": "query",
+              "description": "The creation start date to find the replenishment. In ISO 8601 format.",
+              "required": false,
+              "schema": {
+                "type": "string"
+              },
+              "example": "2021-01-01"
+            },
+            {
+              "name": "end-date",
+              "in": "query",
+              "description": "The end date of the range to find the replenishment. In ISO 8601 format.",
+              "required": false,
+              "schema": {
+                "type": "string"
+              },
+              "example": "2021-01-02"
+            },
+            {
+              "name": "state",
+              "in": "query",
+              "description": "The current state(s) of the replenishment.",
+              "required": false,
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "example": "ANNOUNCED"
+            },
+            {
+              "name": "page",
+              "in": "query",
+              "description": "The requested page number with a page size of 50 items.",
+              "required": false,
+              "schema": {
+                "minimum": 1,
+                "type": "integer",
+                "format": "int32",
+                "default": 1
+              },
+              "example": 1
+            }
+          ]
+        }
+      },
+      "/retailer/content/catalog-products/{ean}": {
+        "get": {
+          "parameters": [
+            {
+              "name": "ean",
+              "in": "path",
+              "description": "The EAN number associated with this product.",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "format": "gtin"
+              },
+              "example": "0000007740404"
+            },
+            {
+              "name": "Accept-Language",
+              "in": "header",
+              "description": "The language in which the catalog product details will be retrieved.",
+              "required": false,
+              "schema": {
+                "type": "string",
+                "enum": [
+                  "nl",
+                  "nl-BE",
+                  "fr",
+                  "fr-BE"
+                ]
+              },
+              "example": "nl"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "steps": {
+    "/retailer/offers/{offer-id}": "offer",
+    "/retailer/subscriptions/{subscription-id}": "subscription",
+    "/retailer/subscriptions/test/{subscription-id}": "subscription",
+    "/retailer/invoices/{invoice-id}": "invoice",
+    "/retailer/orders/{order-id}": "order",
+    "/retailer/products/{ean}": "product",
+    "/retailer/promotions/{promotion-id}": "promotion",
+    "/retailer/replenishments/{replenishment-id}": "replenishment",
+    "/retailer/replenishments/product-destinations/{product-destinations-id}": "destinations",
+    "/retailer/retailers/{retailer-id}": "retailer",
+    "/retailer/returns/{return-id}": "rma",
+    "/retailer/shipments/{shipment-id}": "shipment",
+    "/retailer/shipments/invoices/{shipment-id}": "shipment",
+    "/retailer/shipping-labels/{shipping-label-id}": "label",
+    "/retailer/transports/{transport-id}": "transport",
+    "/retailer/content/catalog-products/{ean}": "catalogProducts",
+    "/retailer/content/upload-report/{upload-id}": "uploadReport",
+    "/retailer/offers/export/{report-id}": "export",
+    "/retailer/offers/unpublished/{report-id}": "unpublished",
+    "/retailer/commission/{ean}": "commission",
+    "/shared/process-status/{process-status-id}": "processStatus"
+  },
+  "operations": {
+    "POST /retailer/shipments/invoices/{shipment-id}": "upload",
+    "POST /retailer/subscriptions/test/{subscription-id}": "test",
+    "PUT /retailer/orders/cancellation": "cancel",
+    "PUT /retailer/transports/{transport-id}": "update",
+    "PUT /retailer/returns/{return-id}": "handle"
+  },
+  "types": {
+    "address": "OperatorAddress",
+    "contactInformation": "OperatorContact",
+    "page": "OperatorPage",
+    "KeySets": "SignatureKeys",
+    "keySet": "SignatureKey"
+  },
+  "formats": {
+    "BulkCommissionQuery": {
+      "ean": "gtin"
+    },
+    "Commission": {
+      "ean": "gtin"
+    },
+    "CommissionRate": {
+      "ean": "gtin"
+    },
+    "CreateOfferRequest": {
+      "ean": "gtin"
+    },
+    "CreateReplenishmentLine": {
+      "ean": "gtin"
+    },
+    "Ean": {
+      "ean": "gtin"
+    },
+    "Inventory": {
+      "ean": "gtin"
+    },
+    "OfferResponse": {
+      "ean": "gtin"
+    },
+    "OrderProduct": {
+      "ean": "gtin"
+    },
+    "ProductIdsEan": {
+      "ean": "gtin"
+    },
+    "ProductLabelsProduct": {
+      "ean": "gtin"
+    },
+    "ProductListProductEan": {
+      "ean": "gtin"
+    },
+    "PromotionProduct": {
+      "ean": "gtin"
+    },
+    "ReducedOrderItem": {
+      "ean": "gtin"
+    },
+    "ReducedReplenishmentLines": {
+      "ean": "gtin"
+    },
+    "ReducedReturnItem": {
+      "ean": "gtin"
+    },
+    "ReducedShipmentItem": {
+      "ean": "gtin"
+    },
+    "ReplenishmentLine": {
+      "ean": "gtin"
+    },
+    "ReturnItem": {
+      "ean": "gtin"
+    },
+    "keySet": {
+      "publicKey": "byte"
+    }
+  }
+}

@@ -1,0 +1,616 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "version": "1.0.0",
+    "title": "Common components returned by multiple endpoints"
+  },
+  "paths": {},
+  "components": {
+    "schemas": {
+      "processStatusId": {
+        "type": "string",
+        "description": "A unique identifier for the process status, essential in tracking the progress and status of specific actions or transactions within the partner's operations.",
+        "example": "1234567"
+      },
+      "entityId": {
+        "type": "string",
+        "description": "Represents the ID of the entity involved in the process, like an order item in shipment processing. This ID is crucial for linking notifications to specific operational elements.",
+        "example": "987654321"
+      },
+      "createTimestamp": {
+        "type": "string",
+        "description": "Timestamp marking the creation of the response, essential for tracking the timeliness and relevance of the information provided.",
+        "format": "date-time",
+        "example": "2018-11-14T09:34:41+01:00"
+      },
+      "eventType": {
+        "type": "string",
+        "description": "Specifies the nature of the event or action being processed, such as CONFIRM_SHIPMENT. This field is key in categorizing and responding to various operational events.",
+        "example": "CONFIRM_SHIPMENT"
+      },
+      "description": {
+        "type": "string",
+        "description": "Provides a brief overview of the action or event being processed. This description aids in quickly understanding the context and relevance of the notification.",
+        "example": "Example process status description for processing 987654321."
+      },
+      "status": {
+        "type": "string",
+        "description": "Indicates the current status of the action or event (e.g., PENDING, SUCCESS). This field is vital for retailers to gauge the progress and outcomes of their operational processes.",
+        "example": "SUCCESS",
+        "enum": [
+          "PENDING",
+          "SUCCESS",
+          "FAILURE",
+          "TIMEOUT"
+        ]
+      },
+      "errorMessage": {
+        "type": "string",
+        "description": "Details any error messages associated with the process, providing insights into issues or failures that may need attention.",
+        "example": "Example process status error message."
+      },
+      "rel": {
+        "type": "string",
+        "description": "Indicates the relationship type of the link, providing context about how the linked resource relates to the current resource."
+      },
+      "href": {
+        "type": "string",
+        "description": "The URL of the linked resource, offering a direct pathway to additional relevant information or related operations."
+      },
+      "hreflang": {
+        "type": "string",
+        "description": "Specifies the language of the linked resource, aiding in localization and ensuring users can access information in their preferred language."
+      },
+      "media": {
+        "type": "string",
+        "description": "Describes the media type of the linked resource, such as application/json, providing insights into the format and nature of the content."
+      },
+      "processStatusTitle": {
+        "type": "string",
+        "description": "A brief, descriptive title of the process status, offering an immediate understanding of the current state or phase of the process."
+      },
+      "processStatusType": {
+        "type": "string",
+        "description": "Indicates the type of process being described, helping categorize and understand the process in the context of the retailer's operations."
+      },
+      "deprecation": {
+        "type": "string",
+        "description": "Signals if the linked resource is deprecated, guiding users towards more current or supported resources."
+      },
+      "profile": {
+        "type": "string",
+        "description": "Provides additional information about the semantics of the linked resource, aiding in interpretation and proper usage."
+      },
+      "processStatusName": {
+        "type": "string",
+        "description": "A more detailed name of the process status, offering nuanced insights into the specific nature or stage of the process."
+      },
+      "ProcessStatusv1": {
+        "required": [
+          "createTimestamp",
+          "description",
+          "eventType",
+          "links",
+          "status"
+        ],
+        "type": "object",
+        "properties": {
+          "processStatusId": {
+            "$ref": "#/components/schemas/processStatusId"
+          },
+          "entityId": {
+            "$ref": "#/components/schemas/entityId"
+          },
+          "eventType": {
+            "$ref": "#/components/schemas/eventType"
+          },
+          "description": {
+            "$ref": "#/components/schemas/description"
+          },
+          "status": {
+            "$ref": "#/components/schemas/status"
+          },
+          "errorMessage": {
+            "$ref": "#/components/schemas/errorMessage"
+          },
+          "createTimestamp": {
+            "$ref": "#/components/schemas/createTimestamp"
+          },
+          "links": {
+            "$ref": "#/components/schemas/Link"
+          }
+        },
+        "description": "Represents the first version of the process status object, detailing various aspects of a process's current state and history."
+      },
+      "ProcessStatusv2": {
+        "required": [
+          "createTimestamp",
+          "description",
+          "eventType",
+          "processStatusId",
+          "status"
+        ],
+        "type": "object",
+        "properties": {
+          "processStatusId": {
+            "$ref": "#/components/schemas/processStatusId"
+          },
+          "entityId": {
+            "$ref": "#/components/schemas/entityId"
+          },
+          "eventType": {
+            "$ref": "#/components/schemas/eventType"
+          },
+          "description": {
+            "$ref": "#/components/schemas/description"
+          },
+          "status": {
+            "$ref": "#/components/schemas/status"
+          },
+          "errorMessage": {
+            "$ref": "#/components/schemas/errorMessage"
+          },
+          "createTimestamp": {
+            "$ref": "#/components/schemas/createTimestamp"
+          }
+        },
+        "description": "An updated version of the process status object, providing a comprehensive view of a process's status, including error messages and relevant links."
+      },
+      "Link": {
+        "type": "object",
+        "properties": {
+          "rel": {
+            "$ref": "#/components/schemas/rel"
+          },
+          "href": {
+            "$ref": "#/components/schemas/href"
+          },
+          "hreflang": {
+            "$ref": "#/components/schemas/hreflang"
+          },
+          "media": {
+            "$ref": "#/components/schemas/media"
+          },
+          "title": {
+            "$ref": "#/components/schemas/processStatusTitle"
+          },
+          "type": {
+            "$ref": "#/components/schemas/processStatusType"
+          },
+          "deprecation": {
+            "$ref": "#/components/schemas/deprecation"
+          },
+          "profile": {
+            "$ref": "#/components/schemas/profile"
+          },
+          "name": {
+            "$ref": "#/components/schemas/processStatusName"
+          }
+        },
+        "description": "Describes a hyperlink, providing metadata about its relationship, language, media type, and other attributes, essential for navigating and understanding linked resources."
+      },
+      "page": {
+        "type": "object",
+        "required": [
+          "pageNumber",
+          "pageSize",
+          "numberOfPages",
+          "totalCount"
+        ],
+        "properties": {
+          "pageSize": {
+            "$ref": "#/components/schemas/pageSize"
+          },
+          "pageNumber": {
+            "$ref": "#/components/schemas/pageNumber"
+          },
+          "numberOfPages": {
+            "$ref": "#/components/schemas/numberOfPages"
+          },
+          "totalCount": {
+            "$ref": "#/components/schemas/totalCount"
+          }
+        }
+      },
+      "pageSize": {
+        "nullable": false,
+        "format": "int32",
+        "minimum": 25,
+        "maximum": 100,
+        "description": "Number of items per page, with a maximum limit of 100",
+        "type": "integer",
+        "example": 25
+      },
+      "pageNumber": {
+        "format": "int32",
+        "description": "The current page number (1-indexed)",
+        "type": "integer",
+        "nullable": false,
+        "minimum": 1,
+        "maximum": 2147483647,
+        "example": 1
+      },
+      "numberOfPages": {
+        "format": "int32",
+        "description": "Total number of pages available",
+        "type": "integer",
+        "nullable": false,
+        "example": 4
+      },
+      "totalCount": {
+        "format": "int64",
+        "description": "Total count of all items",
+        "type": "integer",
+        "nullable": false,
+        "example": 100
+      },
+      "retailerId": {
+        "type": "string",
+        "description": "Represents the retailer who owns the economic operator.",
+        "example": "1"
+      },
+      "ean": {
+        "type": "string",
+        "description": "The EAN number associated with this product. Note: in case an ISBN is provided, the ISBN will be replaced with the actual EAN belonging to this ISBN.",
+        "example": "0000007740404"
+      },
+      "economicOperatorId": {
+        "description": "The generated economic operator id.",
+        "type": "string",
+        "nullable": false,
+        "example": "0c6573a2-a80c-48b7-a03e-d5939f1173fa"
+      },
+      "subscriptionId": {
+        "type": "string",
+        "description": "A unique identifier for each event notification subscription, pivotal in tracking and managing different subscriptions, ensuring precise control over notification preferences for retailers.",
+        "example": "1234"
+      },
+      "invoiceId": {
+        "type": "string",
+        "description": "The unique identifier assigned to an invoice. This ID is used to retrieve specific details or specifications of the invoice.",
+        "example": "1234"
+      },
+      "promotionId": {
+        "type": "string",
+        "description": "A unique identifier for the promotion or discount being applied.",
+        "example": "1234"
+      },
+      "returnId": {
+        "type": "string",
+        "description": "Unique identifier for a return.",
+        "example": "1234"
+      },
+      "rmaId": {
+        "type": "string",
+        "description": "The RMA (Return Merchandise Authorization) identifier of the return.",
+        "example": "1234"
+      },
+      "orderId": {
+        "type": "string",
+        "description": "A unique identifier for the customer order. This ID is used to reference the specific order associated with this item.",
+        "example": "4012345678"
+      },
+      "orderItemId": {
+        "type": "string",
+        "description": "A unique identifier for a specific item within an order. While a single order can contain multiple items, this field refers to one specific order item.",
+        "example": "1234567890"
+      },
+      "shipmentId": {
+        "type": "string",
+        "description": "A unique identifier for the customer shipment. This ID is used to reference the specific shipment associated with this order item.",
+        "example": "82347982479"
+      },
+      "shippingLabelId": {
+        "type": "string",
+        "description": "A unique identifier for the shipping label. This ID is used to reference the specific shipment associated with this order item.",
+        "example": "6ff736b5-cdd0-4150-8c67-78269ee986f5"
+      },
+      "transportId": {
+        "type": "string",
+        "description": "A unique identifier for the transport. This ID is used to reference the transport information including track and trace code.",
+        "example": "8768678"
+      },
+      "shippingLabelOfferId": {
+        "type": "string",
+        "description": "Shipping label offer id for which you request a shipping label.",
+        "example": "027b79fa-5743-40f0-94c7-0eac761af611"
+      },
+      "offerId": {
+        "type": "string",
+        "description": "Unique identifier for an offer.",
+        "example": "6ff736b5-cdd0-4150-8c67-78269ee986f5"
+      },
+      "bolProductId": {
+        "type": "string",
+        "description": "Identifier of the product. This id is specific to bol.com webshop.",
+        "example": 9200000045327288
+      },
+      "replenishmentId": {
+        "type": "string",
+        "description": "A unique identifier for the replenishment. This ID is assigned when a replenishment is created and is used to retrieve or manage specific replenishment details.",
+        "example": "2312078154"
+      },
+      "bsku": {
+        "type": "string",
+        "description": "A unique identifier for the Base Stock Keeping Unit (bSKU). This identifier represents a product variant and is used to manage replenishment or inventory details.",
+        "example": "2950002126612"
+      },
+      "emailAddress": {
+        "description": "A valid email address.",
+        "type": "string",
+        "nullable": false,
+        "example": "mail@company.com",
+        "maxLength": 100
+      },
+      "phoneNumber": {
+        "description": "A valid phone number.",
+        "type": "string",
+        "nullable": false,
+        "minLength": 7,
+        "maxLength": 17,
+        "pattern": "^[0-9 ()+-]{7,17}$",
+        "example": "+31623456787"
+      },
+      "salutation": {
+        "type": "string",
+        "description": "The salutation or title of the customer, such as Mr. or Ms.",
+        "example": "UNKNOWN",
+        "enum": [
+          "MALE",
+          "FEMALE",
+          "UNKNOWN"
+        ]
+      },
+      "firstName": {
+        "type": "string",
+        "description": "The first name of the customer.",
+        "example": "Billie"
+      },
+      "lastName": {
+        "type": "string",
+        "description": "The surname or last name of the customer.",
+        "example": "Jansen"
+      },
+      "vatNumber": {
+        "type": "string",
+        "description": "A unique identifier for the company's value-added tax (VAT) registration. This number is \nused for tax reporting purposes within the European Union. It typically includes a \ncountry code followed by alphanumeric characters.\n",
+        "example": "NL123456789B01"
+      },
+      "kvkNumber": {
+        "type": "string",
+        "description": "The unique registration number assigned to a company by the Dutch Chamber of Commerce \n(Kamer van Koophandel - KVK). This number is required for conducting business in the \nNetherlands.\n",
+        "example": "12345678"
+      },
+      "language": {
+        "type": "string",
+        "description": "The language of the customer in case of contact.",
+        "example": "nl",
+        "enum": [
+          "nl",
+          "nl-BE",
+          "fr",
+          "fr-BE"
+        ]
+      },
+      "houseNumber": {
+        "description": "The house number, which may include extensions like 'A' or 'B'.",
+        "type": "string",
+        "nullable": false,
+        "example": "27-A",
+        "maxLength": 100
+      },
+      "houseNumberExtension": {
+        "description": "An optional extension to the house number, such as a suffix or additional identifier  (e.g., 'A', 'B', or '-1'). It provides further specificity for addressing purposes.\n",
+        "type": "string",
+        "format": "^[0-9a-zA-Z]{1.4}$",
+        "example": "A",
+        "maxLength": 4
+      },
+      "countries": {
+        "description": "Specifies the country within the European Union where the economic operator is located. Only supported EU countries are allowed.",
+        "type": "string",
+        "nullable": false,
+        "enum": [
+          "AT",
+          "BE",
+          "BG",
+          "HR",
+          "CY",
+          "CZ",
+          "DK",
+          "EE",
+          "FI",
+          "FR",
+          "DE",
+          "GR",
+          "HU",
+          "IE",
+          "IT",
+          "LV",
+          "LT",
+          "LU",
+          "MT",
+          "NL",
+          "PL",
+          "PT",
+          "RO",
+          "SK",
+          "SI",
+          "ES",
+          "SE",
+          "XI"
+        ],
+        "example": "NL"
+      },
+      "countryCode": {
+        "description": "The code of the country",
+        "type": "string",
+        "nullable": false,
+        "enum": [
+          "NL",
+          "BE"
+        ]
+      },
+      "country": {
+        "description": "The code of the country",
+        "type": "string"
+      },
+      "additionalAddressInfo": {
+        "description": "Optional additional information about the address (e.g., floor number, apartment number).",
+        "type": "string",
+        "nullable": true,
+        "example": "floor 7, Apartment 1",
+        "maxLength": 100
+      },
+      "city": {
+        "description": "The city where the address is located.",
+        "type": "string",
+        "nullable": false,
+        "example": "Utrecht",
+        "maxLength": 100
+      },
+      "street": {
+        "description": "The street name of the address.",
+        "type": "string",
+        "nullable": false,
+        "example": "Papendorpseweg",
+        "maxLength": 100
+      },
+      "postalCode": {
+        "description": "The postal code of the address, following the country's postal code format.",
+        "type": "string",
+        "nullable": false,
+        "example": "3528 BJ",
+        "maxLength": 100
+      },
+      "companyName": {
+        "type": "string",
+        "description": "The official name of the company as registered with the relevant authorities. This name \nis used for identification and legal purposes.\n",
+        "example": "bol.com"
+      },
+      "accountNumber": {
+        "type": "string",
+        "description": "The account of the customer within bol.com associated with this shipment.",
+        "example": "3004850316"
+      },
+      "attentionOf": {
+        "type": "string",
+        "description": "Specifies the person, department, or entity at the address that the delivery or correspondence should be directed to. This field ensures that the recipient is easily identifiable when the address is used in multi-purpose or organizational contexts.",
+        "example": "t.a.v. bol.com"
+      },
+      "time": {
+        "type": "string",
+        "format": "time",
+        "example": "14:30:00",
+        "description": "A specific time in 24-hour format (HH:mm:ss).  Useful for scenarios where only the time of day is required.\n"
+      },
+      "date": {
+        "type": "string",
+        "format": "date",
+        "example": "2024-12-04",
+        "description": "A specific date in the format YYYY-MM-DD.  Commonly used for representing dates without time zones.\n"
+      },
+      "dateTime": {
+        "type": "string",
+        "format": "date-time",
+        "example": "2024-12-04T14:30:00Z",
+        "description": "A timestamp combining both date and time, represented in ISO 8601 format (e.g., YYYY-MM-DDTHH:mm:ssZ).  Includes timezone information.\n"
+      },
+      "timezoneOffset": {
+        "type": "string",
+        "format": "date-time",
+        "example": "2024-12-04T14:30:00+02:00",
+        "description": "A timestamp combining both date and time, represented in ISO 8601 format (e.g., YYYY-MM-DDTHH:mm:ss±HH:mm).  Includes explicit timezone offset information.\n"
+      },
+      "timestamp": {
+        "type": "integer",
+        "format": "int64",
+        "example": 1701690600,
+        "description": "A Unix timestamp representing the number of seconds elapsed since January 1, 1970 (UTC).  Useful for systems requiring numeric time representation.\n"
+      },
+      "duration": {
+        "type": "string",
+        "pattern": "^P(?:\\\\d+Y)?(?:\\\\d+M)?(?:\\\\d+W)?(?:\\\\d+D)?(?:T(?:\\\\d+H)?(?:\\\\d+M)?(?:\\\\d+S)?)?$",
+        "example": "P2DT3H4M",
+        "description": "Represents a duration using the ISO 8601 standard (PnYnMnDTnHnMnS). - P: Period identifier - Y: Years - M: Months - W: Weeks - D: Days - T: Time separator - H: Hours - M: Minutes - S: Seconds\n"
+      },
+      "localDateTime": {
+        "type": "string",
+        "example": "2024-12-04T14:30:00",
+        "description": "A local date and time without timezone information.  Useful for scenarios where timezone is either fixed or not required.\n"
+      },
+      "timeZone": {
+        "type": "string",
+        "example": "Europe/Amsterdam",
+        "description": "A time zone identifier based on the IANA Time Zone Database (e.g., \"Europe/Amsterdam\"). Useful for systems requiring precise timezone definitions.\n"
+      },
+      "price": {
+        "type": "number",
+        "format": "float",
+        "minimum": 0,
+        "example": 99.99,
+        "description": "A monetary value, represented as a positive decimal number. Example: product price, total cost, etc."
+      },
+      "percentage": {
+        "type": "number",
+        "format": "float",
+        "minimum": 0,
+        "maximum": 100,
+        "example": 15.5,
+        "description": "A percentage value represented as a decimal, ranging from 0 to 100. Example: discount rate, tax rate, etc."
+      },
+      "currency": {
+        "type": "string",
+        "description": "ISO 4217 currency code. Example: USD, EUR, GBP, etc.\n",
+        "example": "EUR"
+      },
+      "index": {
+        "type": "number",
+        "description": "This provides the location of the entity where it was provided in the original request body.",
+        "example": 1
+      },
+      "quantity": {
+        "type": "integer",
+        "format": "int32",
+        "description": "Represents a measurable or countable amount of something, expressed as a numerical value.\n",
+        "example": 42
+      },
+      "fulfillmentType": {
+        "type": "string",
+        "description": "Indicates whether orders are fulfilled by the retailer (FBR) or by bol.com (FBB)\n",
+        "enum": [
+          "FBR",
+          "FBB"
+        ],
+        "example": "FBR"
+      },
+      "productTitle": {
+        "description": "The name of the product, used to identify it in listings or catalogs.\n",
+        "type": "string",
+        "nullable": false,
+        "example": "Wireless Headphones",
+        "maxLength": 255
+      },
+      "Accept-Language": {
+        "type": "string",
+        "description": "Specifies the preferred language for the response content. This header allows clients to indicate their language preference, enabling servers to provide localized content if available.\n",
+        "enum": [
+          "nl",
+          "nl-BE",
+          "fr",
+          "fr-BE"
+        ]
+      },
+      "Content-Language": {
+        "type": "string",
+        "description": "Indicates the language of the content being sent in the response body. This header is used to inform\n  the client about the language in which the content is provided, enabling proper interpretation\n  or display of the information.\n",
+        "enum": [
+          "nl",
+          "nl-BE",
+          "fr",
+          "fr-BE"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,29 @@
+import Coder_Macros
+public import JSON
+public import JSON_Macros
+
+extension Bol.Retailer {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct PickupTimeSlotsAddress: Hashable, Sendable, JSON.Coded {
+        @Named("streetName")
+        public var streetName: String
+        @Named("houseNumber")
+        public var houseNumber: String
+        @Named("zipCode")
+        public var zipCode: String
+        public var city: String
+        @Named("countryCode")
+        public var countryCode: String
+        @Named("houseNumberExtension")
+        public var houseNumberExtension: String?
+
+        public init(streetName: String, houseNumber: String, zipCode: String, city: String, countryCode: String, houseNumberExtension: String? = nil) {
+            self.streetName = streetName
+            self.houseNumber = houseNumber
+            self.zipCode = zipCode
+            self.city = city
+            self.countryCode = countryCode
+            self.houseNumberExtension = houseNumberExtension
+        }
+    }
+}

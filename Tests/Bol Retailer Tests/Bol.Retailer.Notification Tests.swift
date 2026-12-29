@@ -2,6 +2,7 @@
     import Bol_Retailer
     import Bol_Retailer_Notifications
     import Byte
+    import Coder
     import IETF_RFC_4648
     import JSON
     import Testing
@@ -66,6 +67,8 @@
         func `the message is read`() throws {
             let notification = try #require(Self.read(Self.body))
             #expect(notification.retailerId == 1_234_567)
+            #expect(notification.timestamp?.text == "2026-12-27T12:00:00+01:00")
+            #expect(notification.timestamp?.value != nil)
             #expect(notification.event.resource == .processStatus)
             #expect(notification.event.resourceId == "1234")
         }

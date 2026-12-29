@@ -2,7 +2,9 @@ public import Bol
 public import IETF_RFC_9110
 
 extension Bol.Retailer {
-    @frozen public struct RateLimit: Hashable, Sendable {
+    public typealias RateLimit = `Rate Limit`
+
+    @frozen public struct `Rate Limit`: Hashable, Sendable {
         public var limit: Int?
 
         public var remaining: Int?

@@ -2,9 +2,9 @@ import Bol_Retailer
 import IETF_RFC_9110
 import Testing
 
-@Suite struct `Bol.Retailer.RateLimit Tests` {}
+@Suite struct `Bol.Retailer.Rate Limit Tests` {}
 
-extension `Bol.Retailer.RateLimit Tests` {
+extension `Bol.Retailer.Rate Limit Tests` {
     @Test
     func `the headers of a reply are numbers, whatever their capitals`() {
         let headers: IETF.RFC.`9110`.Message.Headers = [

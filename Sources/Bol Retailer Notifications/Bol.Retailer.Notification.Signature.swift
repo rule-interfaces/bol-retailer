@@ -40,8 +40,11 @@
                 }
             }
             guard isRSA, let keyId, let signature else { return nil }
-            guard let bytes = try? IETF.RFC.`4648`.Base64.Bytes(signature) else { return nil }
-            self.init(keyId: Swift.String(keyId), signature: bytes)
+            do {
+                self.init(keyId: Swift.String(keyId), signature: try IETF.RFC.`4648`.Base64.Bytes(signature))
+            } catch {
+                return nil
+            }
         }
 
         public func verifies(_ body: [UInt8], keys: [Bol.Retailer.SignatureKey]) -> Bool {
@@ -53,11 +56,14 @@
         }
 
         private static func key(_ der: [UInt8]) -> IETF.RFC.`8017`.Key? {
-            guard let node = try? ISO.`8825`.`1`.DER.parse(der),
-                let info = try? IETF.RFC.`5280`.SubjectPublicKeyInfo(derEncoded: node, withIdentifier: .sequence),
-                let within = try? ISO.`8825`.`1`.DER.parse(info.subjectPublicKey.bytes)
-            else { return nil }
-            return try? IETF.RFC.`8017`.Key(derEncoded: within)
+            do {
+                let node = try ISO.`8825`.`1`.DER.parse(der)
+                let info = try IETF.RFC.`5280`.SubjectPublicKeyInfo(derEncoded: node, withIdentifier: .sequence)
+                let within = try ISO.`8825`.`1`.DER.parse(info.subjectPublicKey.bytes)
+                return try IETF.RFC.`8017`.Key(derEncoded: within)
+            } catch {
+                return nil
+            }
         }
     }
 #endif

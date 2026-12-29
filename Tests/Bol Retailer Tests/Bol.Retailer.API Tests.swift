@@ -77,7 +77,7 @@
             let desk = Desk()
             let api = try Self.client(desk)
 
-            _ = try? await api.retailer.subscriptions.cleanup.create(removalTokens: ["a"])
+            do { _ = try await api.retailer.subscriptions.cleanup.create(removalTokens: ["a"]) } catch {}
 
             let asked = try #require(await desk.calls.first)
             #expect(asked.method == "POST")
@@ -94,15 +94,15 @@
             let desk = Desk()
             let api = try Self.client(desk)
 
-            _ = try? await api.retailer.orders.get()
-            _ = try? await api.retailer.offers.get()
-            _ = try? await api.retailer.economicOperators.get()
-            _ = try? await api.retailer.deliveryPromise.profiles.get()
-            _ = try? await api.retailer.whiteSpots.export.get()
-            _ = try? await api.retailer.label("1").get()
-            _ = try? await api.retailer.offers.export("1").get()
-            _ = try? await api.retailer.invoice("1").pdf()
-            _ = try? await api.retailer.invoice("1").specification.spreadsheet()
+            do { _ = try await api.retailer.orders.get() } catch {}
+            do { _ = try await api.retailer.offers.get() } catch {}
+            do { _ = try await api.retailer.economicOperators.get() } catch {}
+            do { _ = try await api.retailer.deliveryPromise.profiles.get() } catch {}
+            do { _ = try await api.retailer.whiteSpots.export.get() } catch {}
+            do { _ = try await api.retailer.label("1").get() } catch {}
+            do { _ = try await api.retailer.offers.export("1").get() } catch {}
+            do { _ = try await api.retailer.invoice("1").pdf() } catch {}
+            do { _ = try await api.retailer.invoice("1").specification.spreadsheet() } catch {}
 
             let accept = await desk.calls.map(\.accept)
             #expect(
@@ -125,8 +125,8 @@
             let desk = Desk()
             let api = try Self.client(desk, at: Bol.Retailer.demo)
 
-            _ = try? await api.retailer.orders.get()
-            _ = try? await api.shared.processStatus("1").get()
+            do { _ = try await api.retailer.orders.get() } catch {}
+            do { _ = try await api.shared.processStatus("1").get() } catch {}
 
             #expect(
                 await desk.calls.map(\.address) == [

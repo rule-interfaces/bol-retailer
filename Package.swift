@@ -172,7 +172,7 @@ let package = Package(
                 .product(name: "JSON", package: "json"),
                 .product(name: "IETF RFC 4648", package: "ietf-rfc-4648"),
                 .product(name: "HTTP Client", package: "http-client", condition: .when(traits: ["HTTPClient"])),
-                .product(name: "Clock Concurrency", package: "clock"),
+                .product(name: "Clock Concurrency", package: "clock", condition: .when(traits: ["HTTPClient"])),
                 .product(name: "IETF RFC 3986", package: "ietf-rfc-3986", condition: .when(traits: ["HTTPClient"])),
                 .product(name: "IETF RFC 6749", package: "ietf-rfc-6749", condition: .when(traits: ["HTTPClient"])),
                 .product(name: "Time", package: "time", condition: .when(traits: ["HTTPClient"])),

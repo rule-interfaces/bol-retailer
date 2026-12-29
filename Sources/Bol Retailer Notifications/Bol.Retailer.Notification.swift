@@ -1,5 +1,6 @@
 #if Notifications
     public import Bol_Retailer_Types
+    import Byte
     public import Coder
     import Coder_Macros
     public import IETF_RFC_3339
@@ -25,6 +26,14 @@
                 self.timestamp = timestamp
                 self.event = event
             }
+        }
+    }
+
+    extension Bol.Retailer.Notification {
+        public init?(_ body: [UInt8], signed signature: Signature, keys: [Bol.Retailer.SignatureKey]) throws(JSON.Error) {
+            guard signature.verifies(body, keys: keys) else { return nil }
+            let content = body.map(Byte.init(bitPattern:))
+            self = try Self.coder.parse(content.span)
         }
     }
 #endif

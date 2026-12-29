@@ -64,6 +64,14 @@
         }
 
         @Test
+        func `a message is read from a delivery only where its signature verifies`() throws {
+            let signature = try #require(Bol.Retailer.Notification.Signature(Self.header))
+            let notification = try Bol.Retailer.Notification(Self.body, signed: signature, keys: try Self.keys())
+            #expect(notification?.retailerId == 1_234_567)
+            #expect(try Bol.Retailer.Notification(Self.body, signed: signature, keys: []) == nil)
+        }
+
+        @Test
         func `the message is read`() throws {
             let notification = try #require(Self.read(Self.body))
             #expect(notification.retailerId == 1_234_567)

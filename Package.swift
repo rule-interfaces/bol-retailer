@@ -132,6 +132,7 @@ let package = Package(
             name: "Bol Retailer Notifications",
             dependencies: [
                 .target(name: "Bol Retailer Types"),
+                .product(name: "Byte", package: "byte", condition: .when(traits: ["Notifications"])),
                 .product(name: "Coder", package: "coder", condition: .when(traits: ["Notifications"])),
                 .product(name: "Coder Macros", package: "coder", condition: .when(traits: ["Notifications"])),
                 .product(name: "IETF RFC 3339", package: "ietf-rfc-3339", condition: .when(traits: ["Notifications"])),

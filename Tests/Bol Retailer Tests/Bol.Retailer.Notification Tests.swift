@@ -67,18 +67,43 @@
         func `a message is read from a delivery only where its signature verifies`() throws {
             let signature = try #require(Bol.Retailer.Notification.Signature(Self.header))
             let notification = try Bol.Retailer.Notification(Self.body, signed: signature, keys: try Self.keys())
-            #expect(notification?.retailer == 1_234_567)
+            #expect(notification?.retailer?.identifier == "1234567")
             #expect(try Bol.Retailer.Notification(Self.body, signed: signature, keys: []) == nil)
         }
 
         @Test
         func `the message is read`() throws {
             let notification = try #require(Self.read(Self.body))
-            #expect(notification.retailer == 1_234_567)
+            #expect(notification.retailer?.identifier == "1234567")
             #expect(notification.timestamp?.text == "2026-12-27T12:00:00+01:00")
             #expect(notification.timestamp?.value != nil)
             #expect(notification.event.resource == .processStatus)
             #expect(notification.event.identifier == "1234")
+        }
+
+        @Test
+        func `a message about an offer names its retailer in a text and its country in the event`() throws {
+            let body =
+                #"{"retailerId":"7654321","timestamp":"2026-12-27T12:00:00+01:00","event":{"resource":"OFFER_FOR_SALE","type":"FOR_SALE","resourceId":"00000000-0000-4000-8000-000000000001","metadata":{"countryCode":"BE"},"links":[]}}"#
+            let notification = try #require(Self.read(Array(body.utf8)))
+            #expect(notification.retailer?.identifier == "7654321")
+            #expect(notification.event.resource == .offerForSale)
+            #expect(notification.event.metadata?.country == "BE")
+            #expect(notification.event.links == [])
+            #expect(notification.metadata == nil)
+        }
+
+        @Test
+        func `a message about a product names the product and the call that reads the change`() throws {
+            let body =
+                #"{"retailerId":7654321,"timestamp":"2026-12-27T12:00:00+01:00","event":{"resource":"COMPETING_OFFER","type":"CHANGE","resourceId":"4006381333931"},"metadata":{"BPID":"1","country":"BE","ean":"4006381333931"},"links":[{"url":"https://example.com/offers","method":"GET"}]}"#
+            let notification = try #require(Self.read(Array(body.utf8)))
+            #expect(notification.event.resource == .competingOffer)
+            #expect(notification.metadata?.bpid == "1")
+            #expect(notification.metadata?.country == "BE")
+            #expect(notification.metadata?.ean?.text == "4006381333931")
+            #expect(notification.metadata?.ean?.value != nil)
+            #expect(notification.links == [.init(url: "https://example.com/offers", method: "GET")])
         }
     }
 #endif

@@ -137,6 +137,16 @@ let package = Package(
                 .product(name: "Byte", package: "byte", condition: .when(traits: ["Notifications"])),
                 .product(name: "Coder", package: "coder", condition: .when(traits: ["Notifications"])),
                 .product(name: "Coder Macros", package: "coder", condition: .when(traits: ["Notifications"])),
+                .product(
+                    name: "GS1 General Specifications Standard",
+                    package: "gs1-general-specifications-standard",
+                    condition: .when(traits: ["Notifications"])
+                ),
+                .product(
+                    name: "GS1 General Specifications Standard JSON",
+                    package: "gs1-general-specifications-standard",
+                    condition: .when(traits: ["Notifications"])
+                ),
                 .product(name: "IETF RFC 3339", package: "ietf-rfc-3339", condition: .when(traits: ["Notifications"])),
                 .product(name: "IETF RFC 4648", package: "ietf-rfc-4648", condition: .when(traits: ["Notifications"])),
                 .product(name: "IETF RFC 5280", package: "ietf-rfc-5280", condition: .when(traits: ["Notifications"])),

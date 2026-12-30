@@ -12,20 +12,28 @@
         @Coded(nulls: .omitted)
         @frozen public struct Notification: JSON.Coded, Hashable, Sendable {
             @Named("retailerId")
-            public var retailer: Int64?
+            public var retailer: Bol.Retailer.Notification.Retailer?
 
             public var timestamp: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
 
             public var event: Bol.Retailer.Notification.Event
 
+            public var metadata: Bol.Retailer.Notification.Metadata?
+
+            public var links: [Bol.Retailer.Notification.Link]?
+
             public init(
-                retailer: Int64? = nil,
+                retailer: Bol.Retailer.Notification.Retailer? = nil,
                 timestamp: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-                event: Bol.Retailer.Notification.Event
+                event: Bol.Retailer.Notification.Event,
+                metadata: Bol.Retailer.Notification.Metadata? = nil,
+                links: [Bol.Retailer.Notification.Link]? = nil
             ) {
                 self.retailer = retailer
                 self.timestamp = timestamp
                 self.event = event
+                self.metadata = metadata
+                self.links = links
             }
         }
     }

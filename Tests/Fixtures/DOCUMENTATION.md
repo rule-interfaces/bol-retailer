@@ -45,3 +45,18 @@ Pages: `v11/functional/subscriptions-api/subscriptions.html`, `v11/functional/su
 - The signature is RSA with SHA-256 (PKCS #1 v1.5, Java's `SHA256withRSA`) over the raw body. Get the public keys from `GET /retailer/subscriptions/signature-keys` and choose by `keyId`; a key is Base64 of an X.509 public key.
 - A webhook must be https and answer 2xx within 5 seconds. After 10 failed attempts the message is dropped and the subscription is switched off.
 - A message can come twice or out of order. Its `timestamp` is the time of the event, not of sending.
+
+## The message of a notification
+
+Page: `v11/functional/subscriptions-api/supported-event-types.html` (https://api.bol.com/retailer/public/Retailer-API/v11/functional/subscriptions-api/supported-event-types.html), read on 2026-12-30. The page gives one example per kind of event and no schema, so which fields are always there is not stated.
+
+- Every example holds `retailerId`, `timestamp` (RFC 3339, with an offset) and `event`, which holds `resource`, `type` and `resourceId`. `retailerId` is a number, but a text in the messages about offers.
+- `resource` is the event type of the subscription. `type` and `resourceId` go with it:
+  - `PROCESS_STATUS`: `SUCCESS`, `FAILURE` or `TIMEOUT`; the id of the process status.
+  - `SHIPMENT`: `UPDATE_TRANSPORT_EVENT`; the id of the shipment.
+  - `ORDER`: `ORDER_CREATED` or `ORDER_ITEM_CANCELLATION_REQUEST`; the id of the order.
+  - `PRICE_STAR_BOUNDARY` and `COMPETING_OFFER`: `CHANGE`; the EAN of the product.
+  - `OFFER_FOR_SALE`: `FOR_SALE`, and `OFFER_NOT_FOR_SALE`: `NOT_FOR_SALE`; the id of the offer.
+- `PRICE_STAR_BOUNDARY` and `COMPETING_OFFER` add, beside `event`, `metadata` with `BPID` (bol's own id of the product), `country` and `ean`, and `links`, each with `url` and `method`: the call that reads what changed.
+- The messages about offers hold `metadata` and `links` inside `event`. That `metadata` holds `countryCode`, `NL` or `BE`; `links` is empty in the example.
+- The page names no message for the event type `TEST`.

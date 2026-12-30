@@ -15,7 +15,7 @@ extension `Bol.Retailer.Rate Limit Tests` {
         ]
         #expect(
             Bol.Retailer.RateLimit(headers: headers)
-                == .init(limit: 25, remaining: 0, reset: 3, retryAfter: .seconds(7))
+                == .init(limit: 25, remaining: 0, reset: .seconds(3), retryAfter: .seconds(7))
         )
     }
 

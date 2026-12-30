@@ -41,6 +41,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/json", branch: "main", traits: ["IETF_RFC_3339", "IETF_RFC_4648", "IETF_RFC_9562", "Macros"]),
         .package(url: "https://github.com/rule-codes/coder", branch: "main", traits: ["Macros", "Syntax"]),
         .package(url: "https://github.com/rule-codes/byte", branch: "main"),
+        .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
         .package(url: "https://github.com/rule-codes/clock", branch: "main"),
         .package(url: "https://github.com/rule-codes/gs1-general-specifications-standard", branch: "main", traits: ["Form", "JSON"]),
         .package(url: "https://github.com/rule-codes/ietf-rfc-3339", branch: "main"),
@@ -62,6 +63,7 @@ let package = Package(
             name: "Bol Retailer Types",
             dependencies: [
                 .product(name: "Byte", package: "byte"),
+                .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "Coder", package: "coder"),
                 .product(name: "Coder Macros", package: "coder"),
                 .product(name: "Form", package: "form"),

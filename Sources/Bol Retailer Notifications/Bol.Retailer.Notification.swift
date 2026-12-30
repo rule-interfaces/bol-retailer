@@ -11,18 +11,19 @@
     extension Bol.Retailer {
         @Coded(nulls: .omitted)
         @frozen public struct Notification: JSON.Coded, Hashable, Sendable {
-            public var retailerId: Int64?
+            @Named("retailerId")
+            public var retailer: Int64?
 
             public var timestamp: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
 
             public var event: Bol.Retailer.Notification.Event
 
             public init(
-                retailerId: Int64? = nil,
+                retailer: Int64? = nil,
                 timestamp: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
                 event: Bol.Retailer.Notification.Event
             ) {
-                self.retailerId = retailerId
+                self.retailer = retailer
                 self.timestamp = timestamp
                 self.event = event
             }

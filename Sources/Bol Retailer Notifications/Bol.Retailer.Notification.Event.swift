@@ -11,16 +11,17 @@
 
             public var type: Swift.String?
 
-            public var resourceId: Swift.String?
+            @Named("resourceId")
+            public var identifier: Swift.String?
 
             public init(
                 resource: Bol.Retailer.SubscriptionResponse.Resources,
                 type: Swift.String? = nil,
-                resourceId: Swift.String? = nil
+                identifier: Swift.String? = nil
             ) {
                 self.resource = resource
                 self.type = type
-                self.resourceId = resourceId
+                self.identifier = identifier
             }
         }
     }

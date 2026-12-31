@@ -1,0 +1,66 @@
+[
+  {
+    "url": "https://api.bol.com/retailer/public/apispec/Retailer%20API%20-%20v10",
+    "file": "Tests/Fixtures/retailer-v10.json"
+  },
+  {
+    "url": "https://api.bol.com/registry/api-definitions/offers/offers-v11.yaml",
+    "file": "Tests/Fixtures/offers/offers-v11.yaml",
+    "unchanged": true
+  },
+  {
+    "url": "https://api.bol.com/registry/api-definitions/subscriptions/subscriptions-v11.yaml",
+    "file": "Tests/Fixtures/subscriptions/subscriptions-v11.yaml",
+    "unchanged": true
+  },
+  {
+    "url": "https://api.bol.com/registry/api-definitions/retailers/retailers-v11.yaml",
+    "file": "Tests/Fixtures/retailers/retailers-v11.yaml",
+    "unchanged": true
+  },
+  {
+    "url": "https://api.bol.com/registry/api-definitions/product-content/product-content-v10.yaml",
+    "file": "Tests/Fixtures/product-content/product-content-v10.yaml",
+    "unchanged": true
+  },
+  {
+    "url": "https://api.bol.com/registry/api-definitions/promotions/promotions-v10.yaml",
+    "file": "Tests/Fixtures/promotions/promotions-v10.yaml",
+    "unchanged": true
+  },
+  {
+    "url": "https://api.bol.com/registry/api-definitions/economic-operators/economic-operators-v1.yaml",
+    "file": "Tests/Fixtures/economic-operators/economic-operators-v1.yaml",
+    "unchanged": true
+  },
+  {
+    "url": "https://api.bol.com/registry/api-definitions/delivery-promise/delivery-promise-v1.yaml",
+    "file": "Tests/Fixtures/delivery-promise/delivery-promise-v1.yaml",
+    "unchanged": true
+  },
+  {
+    "url": "https://api.bol.com/registry/api-definitions/white-spots/white-spots-v1.yaml",
+    "file": "Tests/Fixtures/white-spots/white-spots-v1.yaml",
+    "unchanged": true
+  },
+  {
+    "url": "https://api.bol.com/registry/api-definitions/process-status/process-status-v10.yaml",
+    "file": "Tests/Fixtures/process-status/process-status-v10.yaml",
+    "unchanged": true
+  },
+  {
+    "url": "https://api.bol.com/registry/api-definitions/common/responses.yaml",
+    "file": "Tests/Fixtures/common/responses.yaml",
+    "unchanged": true
+  },
+  {
+    "url": "https://api.bol.com/registry/api-definitions/common/models.yaml",
+    "file": "Tests/Fixtures/common/models.yaml",
+    "unchanged": true
+  },
+  {
+    "url": "https://api.bol.com/registry/api-definitions/common/problem.yaml",
+    "file": "Tests/Fixtures/common/problem.yaml",
+    "unchanged": true
+  }
+]

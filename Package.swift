@@ -48,6 +48,7 @@ let package = Package(
             ]
         ),
         .package(url: "https://github.com/rule-codes/coder", branch: "main", traits: ["Macros", "Syntax"]),
+        .package(url: "https://github.com/rule-codes/product", branch: "main", traits: ["Macro"]),
         .package(url: "https://github.com/rule-codes/byte", branch: "main"),
         .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
         .package(url: "https://github.com/rule-codes/clock", branch: "main"),
@@ -169,6 +170,7 @@ let package = Package(
                 .product(name: "JSON IETF RFC 3986", package: "json", condition: .when(traits: ["Notifications"])),
                 .product(name: "JSON ISO 3166", package: "json", condition: .when(traits: ["Notifications"])),
                 .product(name: "JSON Macros", package: "json", condition: .when(traits: ["Notifications"])),
+                .product(name: "Product Macro", package: "product", condition: .when(traits: ["Notifications"])),
             ]
         ),
         .target(

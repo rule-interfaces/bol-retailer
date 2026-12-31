@@ -7,12 +7,14 @@
     public import JSON
     import JSON_IETF_RFC_3339
     public import JSON_Macros
+    import Product_Macro
 
     extension Bol.Retailer {
+        @Memberwise
         @Coded(nulls: .omitted)
         @frozen public struct Notification: JSON.Coded, Hashable, Sendable {
             @Named("retailerId")
-            public var retailer: Bol.Retailer.Notification.Retailer?
+            public var retailer: Bol.Retailer.Notification.Retailer? = nil
 
             public var timestamp: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
 
@@ -21,20 +23,6 @@
             public var metadata: Bol.Retailer.Notification.Metadata?
 
             public var links: [Bol.Retailer.Notification.Link]?
-
-            public init(
-                retailer: Bol.Retailer.Notification.Retailer? = nil,
-                timestamp: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-                event: Bol.Retailer.Notification.Event,
-                metadata: Bol.Retailer.Notification.Metadata? = nil,
-                links: [Bol.Retailer.Notification.Link]? = nil
-            ) {
-                self.retailer = retailer
-                self.timestamp = timestamp
-                self.event = event
-                self.metadata = metadata
-                self.links = links
-            }
         }
     }
 

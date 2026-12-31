@@ -5,7 +5,6 @@
     import Clock_Concurrency
     import HTTP
     import HTTP_Client
-    import IETF_RFC_3986
     import IETF_RFC_6749
     import IETF_RFC_9110
     import Testing
@@ -60,16 +59,15 @@
             }
         }
 
-        static func client(_ desk: Desk, at origin: IETF.RFC.`3986`.URI = Bol.Retailer.origin) throws -> Bol.Retailer.Path {
+        static func client(_ desk: Desk, wrapping wrap: (HTTP.Client) -> HTTP.Client = { $0 }) throws -> Bol.Retailer.Path {
             let network = HTTP.Client.answered { request in await desk.answer(request) }
-            let client = try Bol.Retailer.client(
-                at: origin,
-                identifier: try .init("client"),
-                secret: try .init("secret"),
-                over: network,
+            let login = try Bol.OAuth(
+                as: try .init("client"),
+                secret: OAuth.Hidden(try .init("secret")),
+                over: wrap(network),
                 wall: Clock.Wall(fixed: Time.Instant(secondsSinceUnixEpoch: 0))
             )
-            return Bol.Retailer.Path(Bol.Retailer.API(over: client))
+            return Bol.Retailer.Path(Bol.Retailer.API(over: login.client(at: Bol.Retailer.origin)))
         }
 
         @Test
@@ -123,7 +121,7 @@
         @Test
         func `the demo environment has the same calls under its own path`() async throws {
             let desk = Desk()
-            let api = try Self.client(desk, at: Bol.Retailer.demo)
+            let api = try Self.client(desk, wrapping: Bol.Retailer.demo(over:))
 
             do { _ = try await api.retailer.orders.get() } catch {}
             do { _ = try await api.shared.processStatus("1").get() } catch {}

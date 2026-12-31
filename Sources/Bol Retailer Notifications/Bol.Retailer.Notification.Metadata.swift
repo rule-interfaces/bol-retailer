@@ -4,7 +4,9 @@
     import Coder_Macros
     public import GS1_General_Specifications_Standard
     import GS1_General_Specifications_Standard_JSON
+    public import ISO_3166_1
     public import JSON
+    import JSON_ISO_3166
     public import JSON_Macros
 
     extension Bol.Retailer.Notification {
@@ -13,13 +15,13 @@
             @Named("BPID")
             public var bpid: Swift.String?
 
-            public var country: Swift.String?
+            public var country: Coder::Coder.Text<ISO.`3166`.`1`.Code>?
 
             public var ean: Coder::Coder.Text<GS1.GeneralSpecificationsStandard.GTIN>?
 
             public init(
                 bpid: Swift.String? = nil,
-                country: Swift.String? = nil,
+                country: Coder::Coder.Text<ISO.`3166`.`1`.Code>? = nil,
                 ean: Coder::Coder.Text<GS1.GeneralSpecificationsStandard.GTIN>? = nil
             ) {
                 self.bpid = bpid

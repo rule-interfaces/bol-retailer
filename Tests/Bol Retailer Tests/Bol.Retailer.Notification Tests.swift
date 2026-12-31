@@ -88,7 +88,8 @@
             let notification = try #require(Self.read(Array(body.utf8)))
             #expect(notification.retailer?.identifier == "7654321")
             #expect(notification.event.resource == .offerForSale)
-            #expect(notification.event.metadata?.country == "BE")
+            #expect(notification.event.metadata?.country?.text == "BE")
+            #expect(notification.event.metadata?.country?.value != nil)
             #expect(notification.event.links == [])
             #expect(notification.metadata == nil)
         }
@@ -100,10 +101,11 @@
             let notification = try #require(Self.read(Array(body.utf8)))
             #expect(notification.event.resource == .competingOffer)
             #expect(notification.metadata?.bpid == "1")
-            #expect(notification.metadata?.country == "BE")
+            #expect(notification.metadata?.country?.text == "BE")
+            #expect(notification.metadata?.country?.value != nil)
             #expect(notification.metadata?.ean?.text == "4006381333931")
             #expect(notification.metadata?.ean?.value != nil)
-            #expect(notification.links == [.init(url: "https://example.com/offers", method: "GET")])
+            #expect(notification.links == [.init(url: .init(text: "https://example.com/offers"), method: "GET")])
         }
     }
 #endif

@@ -38,7 +38,15 @@ let package = Package(
             branch: "main",
             traits: [.trait(name: "Interface", condition: .when(traits: ["HTTPClient"]))]
         ),
-        .package(url: "https://github.com/rule-codes/json", branch: "main", traits: ["IETF_RFC_3339", "IETF_RFC_4648", "IETF_RFC_9562", "Macros"]),
+        .package(
+            url: "https://github.com/rule-codes/json",
+            branch: "main",
+            traits: [
+                "IETF_RFC_3339", "IETF_RFC_4648", "IETF_RFC_9562", "Macros",
+                .trait(name: "IETF_RFC_3986", condition: .when(traits: ["Notifications"])),
+                .trait(name: "ISO_3166", condition: .when(traits: ["Notifications"])),
+            ]
+        ),
         .package(url: "https://github.com/rule-codes/coder", branch: "main", traits: ["Macros", "Syntax"]),
         .package(url: "https://github.com/rule-codes/byte", branch: "main"),
         .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
@@ -53,6 +61,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/ietf-rfc-9110", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-9207", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-9562", branch: "main"),
+        .package(url: "https://github.com/rule-codes/iso-3166-1", branch: "main"),
         .package(url: "https://github.com/rule-codes/iso-8824-1", branch: "main"),
         .package(url: "https://github.com/rule-codes/iso-8825-1", branch: "main"),
         .package(url: "https://github.com/rule-codes/oauth", branch: "main"),
@@ -148,13 +157,17 @@ let package = Package(
                     condition: .when(traits: ["Notifications"])
                 ),
                 .product(name: "IETF RFC 3339", package: "ietf-rfc-3339", condition: .when(traits: ["Notifications"])),
+                .product(name: "IETF RFC 3986", package: "ietf-rfc-3986", condition: .when(traits: ["Notifications"])),
                 .product(name: "IETF RFC 4648", package: "ietf-rfc-4648", condition: .when(traits: ["Notifications"])),
                 .product(name: "IETF RFC 5280", package: "ietf-rfc-5280", condition: .when(traits: ["Notifications"])),
                 .product(name: "IETF RFC 8017", package: "ietf-rfc-8017", condition: .when(traits: ["Notifications"])),
+                .product(name: "ISO 3166-1", package: "iso-3166-1", condition: .when(traits: ["Notifications"])),
                 .product(name: "ISO 8824-1", package: "iso-8824-1", condition: .when(traits: ["Notifications"])),
                 .product(name: "ISO 8825-1", package: "iso-8825-1", condition: .when(traits: ["Notifications"])),
                 .product(name: "JSON", package: "json", condition: .when(traits: ["Notifications"])),
                 .product(name: "JSON IETF RFC 3339", package: "json", condition: .when(traits: ["Notifications"])),
+                .product(name: "JSON IETF RFC 3986", package: "json", condition: .when(traits: ["Notifications"])),
+                .product(name: "JSON ISO 3166", package: "json", condition: .when(traits: ["Notifications"])),
                 .product(name: "JSON Macros", package: "json", condition: .when(traits: ["Notifications"])),
             ]
         ),

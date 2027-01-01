@@ -1,5 +1,6 @@
 {
   "namespace": "Bol.Retailer",
+  "description": "Tests/Fixtures/read/offers/offers-v11.json",
   "module": "Bol Retailer",
   "outer": "Bol",
   "also": [

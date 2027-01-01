@@ -60,7 +60,7 @@ extension BolRetailerContracts.API.Retailer.Products.Placement.Request {
 }
 
 extension BolRetailerContracts.API.Retailer.Products.Placement.Request {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetHeaders: Hashable, HTTP.Header.Record {
         public var acceptLanguage: BolRetailerContracts.API.Retailer.Products.Placement.Request.GetHeaders.Values.AcceptLanguage?
 
         public init(acceptLanguage: BolRetailerContracts.API.Retailer.Products.Placement.Request.GetHeaders.Values.AcceptLanguage? = nil) {

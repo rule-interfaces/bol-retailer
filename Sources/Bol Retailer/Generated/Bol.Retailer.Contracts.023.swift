@@ -62,7 +62,7 @@ extension BolRetailerContracts.API.Retailer.Products.ListFilters.Request {
 }
 
 extension BolRetailerContracts.API.Retailer.Products.ListFilters.Request {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetHeaders: Hashable, HTTP.Header.Record {
         public var acceptLanguage: String?
 
         public init(acceptLanguage: String? = nil) {

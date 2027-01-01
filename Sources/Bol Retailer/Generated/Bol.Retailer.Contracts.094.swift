@@ -12,9 +12,20 @@ extension Bol.Retailer.Path.Retailer.Products {
 
 extension Bol.Retailer.Path.Retailer.Products.ListFilters {
     public func get(
-        _ query: BolRetailerContracts.API.Retailer.Products.ListFilters.Request.GetQuery,
-        _ headers: BolRetailerContracts.API.Retailer.Products.ListFilters.Request.GetHeaders
+        productListFiltersRequest: Bol.Retailer.ProductListFiltersRequestForm,
+        countryCode: String? = nil,
+        searchTerm: String? = nil,
+        categoryId: String? = nil,
+        acceptLanguage: String? = nil
     ) async throws(Bol.Retailer.Failure) -> Bol.Retailer.ProductListFiltersResponse {
-        try await self.contract.retailer.products.listFilters.get(query, headers)
+        try await self.contract.retailer.products.listFilters.get(
+            BolRetailerContracts.API.Retailer.Products.ListFilters.Request.GetQuery(
+                productListFiltersRequest: productListFiltersRequest,
+                countryCode: countryCode,
+                searchTerm: searchTerm,
+                categoryId: categoryId
+            ),
+            BolRetailerContracts.API.Retailer.Products.ListFilters.Request.GetHeaders(acceptLanguage: acceptLanguage)
+        )
     }
 }

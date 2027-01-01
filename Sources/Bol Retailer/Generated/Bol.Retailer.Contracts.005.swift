@@ -45,7 +45,7 @@ extension BolRetailerContracts.API.Retailer.Offers.Stock {
 }
 
 extension BolRetailerContracts.API.Retailer.Offers.Stock.Request {
-    public struct ReplaceHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ReplaceHeaders: Hashable, HTTP.Header.Record {
         public var xFulfilmentParty: String?
 
         public init(xFulfilmentParty: String? = nil) {

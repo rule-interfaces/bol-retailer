@@ -13,10 +13,11 @@ extension Bol.Retailer.Path.Retailer.Offer {
 
 extension Bol.Retailer.Path.Retailer.Offer.Stock {
     @available(*, deprecated, message: "The description marks this call as deprecated.")
-    public func replace(
-        _ headers: BolRetailerContracts.API.Retailer.Offers.Stock.Request.ReplaceHeaders,
-        _ request: BolRetailerContracts.API.Retailer.Offers.Stock.Request.Replace
-    ) async throws(Bol.Retailer.Failure) -> Bol.Retailer.ProcessStatus {
-        try await self.contract.retailer.offers.stock.replace(offerId: self.offerId, headers, request)
+    public func replace(amount: Int32? = nil, managedByRetailer: Bool? = nil, xFulfilmentParty: String? = nil) async throws(Bol.Retailer.Failure) -> Bol.Retailer.ProcessStatus {
+        try await self.contract.retailer.offers.stock.replace(
+            offerId: self.offerId,
+            BolRetailerContracts.API.Retailer.Offers.Stock.Request.ReplaceHeaders(xFulfilmentParty: xFulfilmentParty),
+            BolRetailerContracts.API.Retailer.Offers.Stock.Request.Replace(amount: amount, managedByRetailer: managedByRetailer)
+        )
     }
 }

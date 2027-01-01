@@ -80,7 +80,7 @@ extension BolRetailerContracts.API.Retailer.ShippingLabels {
 }
 
 extension BolRetailerContracts.API.Retailer.ShippingLabels.Reply {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetHeaders: Hashable, HTTP.Header.Record {
         public var xTrackAndTraceCode: String?
         public var xTransporterCode: String?
 

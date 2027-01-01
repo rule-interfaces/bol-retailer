@@ -67,7 +67,7 @@ extension BolRetailerContracts.API.Retailer.Insights.ProductRanks.Request {
 }
 
 extension BolRetailerContracts.API.Retailer.Insights.ProductRanks.Request {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetHeaders: Hashable, HTTP.Header.Record {
         public var acceptLanguage: BolRetailerContracts.API.Retailer.Insights.ProductRanks.Request.GetHeaders.Values.AcceptLanguage?
 
         public init(acceptLanguage: BolRetailerContracts.API.Retailer.Insights.ProductRanks.Request.GetHeaders.Values.AcceptLanguage? = nil) {

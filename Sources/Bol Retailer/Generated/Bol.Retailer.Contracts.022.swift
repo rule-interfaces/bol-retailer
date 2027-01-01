@@ -42,7 +42,7 @@ extension BolRetailerContracts.API.Retailer.Products.List {
 }
 
 extension BolRetailerContracts.API.Retailer.Products.List.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var acceptLanguage: String?
 
         public init(acceptLanguage: String? = nil) {

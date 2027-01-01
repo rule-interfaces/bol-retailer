@@ -12,9 +12,26 @@ extension Bol.Retailer.Path.Retailer.Products {
 
 extension Bol.Retailer.Path.Retailer.Products.List {
     public func create(
-        _ headers: BolRetailerContracts.API.Retailer.Products.List.Request.CreateHeaders,
-        _ request: BolRetailerContracts.API.Retailer.Products.List.Request.Create
+        countryCode: BolRetailerContracts.API.Retailer.Products.List.Request.Create.CountryCode? = nil,
+        searchTerm: String? = nil,
+        categoryId: String? = nil,
+        filterRanges: [Bol.Retailer.ProductListFilterRange]? = nil,
+        filterValues: [Bol.Retailer.ProductListFilterValue]? = nil,
+        sort: BolRetailerContracts.API.Retailer.Products.List.Request.Create.Sort? = nil,
+        page: Int32? = nil,
+        acceptLanguage: String? = nil
     ) async throws(Bol.Retailer.Failure) -> Bol.Retailer.ProductListResponse {
-        try await self.contract.retailer.products.list.create(headers, request)
+        try await self.contract.retailer.products.list.create(
+            BolRetailerContracts.API.Retailer.Products.List.Request.CreateHeaders(acceptLanguage: acceptLanguage),
+            BolRetailerContracts.API.Retailer.Products.List.Request.Create(
+                countryCode: countryCode,
+                searchTerm: searchTerm,
+                categoryId: categoryId,
+                filterRanges: filterRanges,
+                filterValues: filterValues,
+                sort: sort,
+                page: page
+            )
+        )
     }
 }

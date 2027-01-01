@@ -15,9 +15,13 @@ extension Bol.Retailer.Path.Retailer.Product {
 
 extension Bol.Retailer.Path.Retailer.Product.Placement {
     public func get(
-        _ query: BolRetailerContracts.API.Retailer.Products.Placement.Request.GetQuery,
-        _ headers: BolRetailerContracts.API.Retailer.Products.Placement.Request.GetHeaders
+        countryCode: BolRetailerContracts.API.Retailer.Products.Placement.Request.GetQuery.CountryCode? = nil,
+        acceptLanguage: BolRetailerContracts.API.Retailer.Products.Placement.Request.GetHeaders.Values.AcceptLanguage? = nil
     ) async throws(Bol.Retailer.Failure) -> Bol.Retailer.ProductPlacementResponse {
-        try await self.contract.retailer.products.placement.get(ean: self.ean, query, headers)
+        try await self.contract.retailer.products.placement.get(
+            ean: self.ean,
+            BolRetailerContracts.API.Retailer.Products.Placement.Request.GetQuery(countryCode: countryCode),
+            BolRetailerContracts.API.Retailer.Products.Placement.Request.GetHeaders(acceptLanguage: acceptLanguage)
+        )
     }
 }

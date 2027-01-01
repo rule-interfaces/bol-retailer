@@ -9,7 +9,7 @@
 
     extension Bol.Retailer.Notification.Event {
         @Coded(nulls: .omitted)
-        @frozen public struct Metadata: JSON.Coded, Hashable, Sendable {
+        @frozen public struct Metadata: JSON.Coded, Hashable {
             @Named("countryCode")
             public var country: Coder::Coder.Text<ISO.`3166`.`1`.Code>?
 

@@ -12,7 +12,7 @@
     extension Bol.Retailer {
         @Memberwise
         @Coded(nulls: .omitted)
-        @frozen public struct Notification: JSON.Coded, Hashable, Sendable {
+        @frozen public struct Notification: JSON.Coded, Hashable {
             @Named("retailerId")
             public var retailer: Bol.Retailer.Notification.Retailer? = nil
 

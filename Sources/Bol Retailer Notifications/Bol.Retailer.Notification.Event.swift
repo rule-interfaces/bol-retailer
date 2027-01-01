@@ -8,7 +8,7 @@
     extension Bol.Retailer.Notification {
         @Memberwise
         @Coded(nulls: .omitted)
-        @frozen public struct Event: JSON.Coded, Hashable, Sendable {
+        @frozen public struct Event: JSON.Coded, Hashable {
             public var resource: Bol.Retailer.SubscriptionResponse.Resources
 
             public var type: Swift.String?

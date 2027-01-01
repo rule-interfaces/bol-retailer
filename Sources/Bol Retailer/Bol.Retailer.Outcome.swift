@@ -2,7 +2,7 @@ public import Bol
 public import Bol_Retailer_Types
 
 extension Bol.Retailer {
-    @frozen public enum Outcome: Hashable, Sendable {
+    @frozen public enum Outcome: Hashable {
         case succeeded(Bol.Retailer.ProcessStatus)
 
         case failed(Bol.Retailer.ProcessStatus)

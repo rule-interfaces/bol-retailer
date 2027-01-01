@@ -9,7 +9,7 @@
 
     extension Bol.Retailer.Notification {
         @Coded(nulls: .omitted)
-        @frozen public struct Link: JSON.Coded, Hashable, Sendable {
+        @frozen public struct Link: JSON.Coded, Hashable {
             public var url: Coder::Coder.Text<IETF.RFC.`3986`.URI>
 
             public var method: Swift.String?

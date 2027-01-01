@@ -11,7 +11,7 @@
 
     extension Bol.Retailer.Notification {
         @Coded(nulls: .omitted)
-        @frozen public struct Metadata: JSON.Coded, Hashable, Sendable {
+        @frozen public struct Metadata: JSON.Coded, Hashable {
             @Named("BPID")
             public var bpid: Swift.String?
 

@@ -4,7 +4,7 @@
     public import JSON
 
     extension Bol.Retailer.Notification {
-        @frozen public struct Retailer: Hashable, Sendable {
+        @frozen public struct Retailer: Hashable {
             public var identifier: Swift.String
 
             public init(identifier: Swift.String) {

@@ -7,7 +7,7 @@
     import ISO_8825_1
 
     extension Bol.Retailer.Notification {
-        @frozen public struct Signature: Hashable, Sendable {
+        @frozen public struct Signature: Hashable {
             public var keyId: Swift.String
 
             public var signature: IETF.RFC.`4648`.Base64.Bytes

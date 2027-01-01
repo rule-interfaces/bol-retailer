@@ -95,6 +95,12 @@
         }
 
         @Test
+        func `a retailer is written as the text of its number`() throws {
+            let written = try Bol.Retailer.Notification.Retailer.coder.serialize(.init(identifier: "1234567"))
+            #expect(Swift.String(decoding: written, as: Swift.UTF8.self) == #""1234567""#)
+        }
+
+        @Test
         func `a message about a product names the product and the call that reads the change`() throws {
             let body =
                 #"{"retailerId":7654321,"timestamp":"2026-12-27T12:00:00+01:00","event":{"resource":"COMPETING_OFFER","type":"CHANGE","resourceId":"4006381333931"},"metadata":{"BPID":"1","country":"BE","ean":"4006381333931"},"links":[{"url":"https://example.com/offers","method":"GET"}]}"#

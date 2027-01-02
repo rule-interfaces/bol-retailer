@@ -17,7 +17,7 @@
 
         static func read(_ bytes: [UInt8]) -> Bol.Retailer.Notification? {
             do throws(JSON.Error) {
-                let content = bytes.map(Byte.init(bitPattern:))
+                let content = [Byte](bitPatterns: bytes)
                 return try Bol.Retailer.Notification.coder.parse(content.span)
             } catch {
                 return nil

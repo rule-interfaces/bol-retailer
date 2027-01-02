@@ -26,7 +26,7 @@
             } write: { _ in
                 .bool(true)
             }
-            let content: [Byte] = "true".utf8.map(Byte.init(bitPattern:))
+            let content: [Byte] = [Byte](utf8: "true")
             Self.record("Bol.Retailer.Alternatives.parse(_:)", expected: 0) {
                 do {
                     Benchmark.consume(try choice.parse(content.span))

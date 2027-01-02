@@ -32,7 +32,7 @@
 
             func answer(_ request: IETF.RFC.`9110`.Message.Request<[Byte]>) -> IETF.RFC.`9110`.Message.Response<[Byte]> {
                 let address = request.target.reference ?? ""
-                let body = Swift::String(decoding: (request.content ?? []).map(\.bitPattern), as: UTF8.self)
+                let body = Swift::String(decoding: request.content ?? [], as: UTF8.self)
                 asked.append(
                     Asked(
                         method: request.method.rawValue,
@@ -49,7 +49,7 @@
                 } else if address.contains("/shared/process-status/"), !statuses.isEmpty {
                     reply = Self.status(statuses.removeFirst())
                 }
-                return .init(status: .ok, content: reply.utf8.map(Byte.init(bitPattern:)))
+                return .init(status: .ok, content: [Byte](utf8: reply))
             }
 
             var calls: [Asked] { asked.filter { !$0.address.hasPrefix("https://login.bol.com/") } }

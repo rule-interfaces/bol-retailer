@@ -11,7 +11,7 @@ extension `Bol.Retailer.API.Laws Tests` {
         let call: Bol.Retailer.API.Call = .retailer(.inventory(.get(.init())))
         let api = Bol.Retailer.API(sending: { request in
             guard request.target.reference == "/retailer/inventory" else { return HTTP.Router.Response(status: .notFound) }
-            return HTTP.Router.Response(status: .ok, headers: [], content: #"{"inventory":[]}"#.utf8.map(Byte.init(bitPattern:)))
+            return HTTP.Router.Response(status: .ok, headers: [], content: [Byte](utf8: #"{"inventory":[]}"#))
         })
 
         #expect(try Bol.Retailer.API.Laws.reads(call))
